@@ -1,0 +1,16 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix :   <http://example.org/oph#> .
+
+:SafetyGateQuestionMinReferenceShape
+  a sh:NodeShape ;
+  sh:targetClass :SafetyGateQuestion ;
+  sh:property [
+    sh:path :hasReference ;
+    sh:minCount 1 ;
+    sh:message "NFR-505: SafetyGateQuestion must have at least one :hasReference. Ingestion must be rejected." ;
+  ] ;
+  sh:property [
+    sh:path :questionText ;
+    sh:minCount 1 ;
+    sh:message "FR-003: SafetyGateQuestion must have questionText." ;
+  ] .

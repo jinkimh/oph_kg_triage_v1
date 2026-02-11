@@ -1,0 +1,25 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix :    <http://example.org/oph#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ScoringProfileShape
+  a sh:NodeShape ;
+  sh:targetClass :ScoringProfile ;
+  sh:property [
+    sh:path :version ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "FR-201: ScoringProfile must have exactly one :version string." ;
+  ] ;
+  sh:property [
+    sh:path :hasEvidence ;
+    sh:minCount 1 ;
+    sh:message "FR-202: ScoringProfile must have at least one :hasEvidence (EvidenceItem)." ;
+  ] ;
+  sh:property [
+    sh:path :lastModified ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:dateTime ;
+    sh:message "FR-203: ScoringProfile :lastModified must be a single xsd:dateTime." ;
+  ] .

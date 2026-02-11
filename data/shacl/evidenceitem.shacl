@@ -1,0 +1,32 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix :    <http://example.org/oph#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:EvidenceItemShape
+  a sh:NodeShape ;
+  sh:targetClass :EvidenceItem ;
+  sh:property [
+    sh:path :hasReference ;
+    sh:minCount 1 ;
+    sh:message "NFR-505: EvidenceItem must have at least one :hasReference. Ingestion must be rejected." ;
+  ] ;
+  sh:property [
+    sh:path :evidenceOf ;
+    sh:minCount 1 ;
+    sh:message "FR-002: EvidenceItem must have :evidenceOf (Finding/RiskFactor/RedFlag)." ;
+  ] ;
+  sh:property [
+    sh:path :weight ;
+    sh:datatype xsd:integer ;
+    sh:minInclusive -5 ;
+    sh:maxInclusive 5 ;
+    sh:minCount 1 ;
+    sh:message "FR-003: EvidenceItem weight must be an integer in [-5, +5]." ;
+  ] ;
+  sh:property [
+    sh:path :polarity ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:in ( :positive :negative :required_absent ) ;
+    sh:message "FR-202: EvidenceItem must have exactly one polarity from {positive, negative, required_absent}." ;
+  ] .

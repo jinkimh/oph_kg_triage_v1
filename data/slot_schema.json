@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ObservationSlot",
+  "description": "Observation 슬롯 스키마 — FR-109, IR-003. Extractor 출력 및 Case ABox용.",
+  "type": "object",
+  "properties": {
+    "entity": { "type": "string", "description": "Finding/RiskFactor 토큰 ID (e.g. Halo, PainSevere)" },
+    "status": {
+      "type": "string",
+      "enum": ["present", "absent", "unknown"],
+      "description": "FR-109: 3값 필수. unknown = 미언급 또는 불명확"
+    },
+    "onset": {
+      "type": "string",
+      "enum": ["acute", "subacute", "chronic", "gradual", "unknown"],
+      "description": "시간적 경과 패턴"
+    },
+    "laterality": {
+      "type": "string",
+      "enum": ["unilateral", "bilateral", "unknown"],
+      "description": "측성"
+    },
+    "severity": {
+      "type": "string",
+      "enum": ["mild", "moderate", "severe", "unknown"],
+      "description": "강도"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "추출 신뢰도 (규칙=1.0, LLM=0.7~0.9)"
+    },
+    "sourceText": { "type": "string", "description": "매칭된 원문 발췌" },
+    "modifiers": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "e.g. improves_with_blink, pain_on_eye_movement, night_worse"
+    }
+  },
+  "required": ["entity", "status"],
+  "additionalProperties": false
+}

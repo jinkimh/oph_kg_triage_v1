@@ -1,0 +1,46 @@
+# Fuseki + API + Web. DESIGN §2.9, IMPLEMENTATION_PLAN 4.9
+services:
+  fuseki:
+    image: stain/jena-fuseki:latest
+    container_name: oph-fuseki
+    user: "0"
+    restart: unless-stopped
+    ports:
+      - "${FUSEKI_BIND:-127.0.0.1}:${FUSEKI_PORT:-3030}:3030"
+    environment:
+      - ADMIN_PASSWORD=admin
+      - FUSEKI_DATASET_1=oph
+    volumes:
+      - fuseki-data:/fuseki/databases
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:3030/$/ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: .
+    container_name: oph-api
+    restart: unless-stopped
+    ports:
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-8000}:8000"
+    environment:
+      - FUSEKI_URL=http://fuseki:3030
+      - FUSEKI_DATASET=oph
+      - FUSEKI_USER=admin
+      - FUSEKI_PASSWORD=admin
+    depends_on:
+      fuseki:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    container_name: oph-web
+    restart: unless-stopped
+    ports:
+      - "${WEB_BIND:-0.0.0.0}:${WEB_PORT:-1291}:80"
+    depends_on:
+      - api
+
+volumes:
+  fuseki-data: {}

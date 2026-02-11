@@ -1,0 +1,32 @@
+token_id,label_ko,label_en,category,parent
+PainSevere,심한 안통,Severe eye pain,Pain,Pain
+PainMild,경미한 안통,Mild eye pain,Pain,Pain
+PainOnEyeMovement,눈 움직일 때 통증,Pain on eye movement,Pain,Pain
+Blur,시야 흐림,Blurred vision,VisualSymptom,VisualSymptom
+CentralScotoma,중심 암점,Central scotoma,VisualSymptom,VisualSymptom
+PeripheralLoss,주변 시야 감소,Peripheral vision loss,VisualSymptom,VisualSymptom
+Distortion,왜곡시,Distortion,VisualSymptom,VisualSymptom
+ColorDesaturation,색감 저하,Color desaturation,VisualSymptom,VisualSymptom
+SuddenVisionLoss,갑작 시력 소실,Sudden vision loss,VisualSymptom,VisualSymptom
+Floaters,비문증,Floaters,RetinalSymptom,RetinalSymptom
+Flashes,광시증,Flashes,RetinalSymptom,RetinalSymptom
+Curtain,커튼/시야 가림,Curtain,RetinalSymptom,RetinalSymptom
+ForeignBodySensation,이물감,Foreign body sensation,OcularSurfaceSymptom,OcularSurfaceSymptom
+Tearing,눈물,Tearing,OcularSurfaceSymptom,OcularSurfaceSymptom
+Discharge,분비물/고름,Discharge,OcularSurfaceSymptom,OcularSurfaceSymptom
+Itch,가려움,Itch,OcularSurfaceSymptom,OcularSurfaceSymptom
+DryBurn,건조/화끈감,Dry/Burning,OcularSurfaceSymptom,OcularSurfaceSymptom
+Halo,빛 번짐(무지개),Halo,OpticalSymptom,OpticalSymptom
+Glare,눈부심,Glare,OpticalSymptom,OpticalSymptom
+Ghosting,고스팅/겹침,Ghosting,OpticalSymptom,OpticalSymptom
+NightWorse,야간 시력 악화,Night vision worse,OpticalSymptom,OpticalSymptom
+LidPainNodule,눈꺼풀 통증/결절,Lid pain/nodule,LidSymptom,LidSymptom
+LidNodule,눈꺼풀 결절(무통),Lid nodule,LidSymptom,LidSymptom
+LidCrust,눈꺼풀 딱지/비늘,Lid crust,LidSymptom,LidSymptom
+Diplopia,복시,Diplopia,OcularMotility,OcularMotility
+Proptosis,안구 돌출,Proptosis,OcularMotility,OcularMotility
+Photophobia,광과민,Photophobia,Finding,Finding
+Redness,충혈,Redness,Finding,Finding
+NauseaVom,오심/구토,Nausea/Vomiting,Finding,Finding
+Epiphora,눈물 고임,Epiphora,Finding,Finding
+ContactLensRisk,콘택트렌즈 위험,Contact lens risk,RiskFactor,RiskFactor

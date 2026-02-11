@@ -1,0 +1,3 @@
+indicator_id,exam_id,disease_id,indicator_name_ko,indicator_name_en,indicator_unit,normal_range,diagnostic_cutoff,severity_cutoff,red_flag_cutoff,sensitivity,specificity,lr_positive,lr_negative,evidence_level,reference_ids,interpretation_note,owner,last_review_date,note
+I104,E021,D012,안압,IOP,mmHg,10-21,>=22,>=30,>=40,0.82,0.76,3.4,0.24,A,R001|R002,급성 통증 동반 시 cutoff 상향 해석 가능,biomarker-team,2026-02-11,장비 보정값 확인
+I105,E022,D014,수정체 혼탁 등급,Lens opacity grade,LOCSIII,N0-N1,>=N2,>=N3,>=N4,0.79,0.72,2.8,0.31,B,R023,시력저하와 기능장애를 같이 판단,biomarker-team,2026-02-11,LOCSIII 교육 필요

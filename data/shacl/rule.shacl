@@ -1,0 +1,18 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix :    <http://example.org/oph#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:RuleShape
+  a sh:NodeShape ;
+  sh:targetClass :Rule ;
+  sh:property [
+    sh:path :rulePriority ;
+    sh:datatype xsd:integer ;
+    sh:minCount 1 ;
+    sh:message "FR-210: Rule must have rulePriority (integer)." ;
+  ] ;
+  sh:property [
+    sh:path :appliesWhen ;
+    sh:minCount 1 ;
+    sh:message "FR-210: Rule must have appliesWhen (Condition)." ;
+  ] .

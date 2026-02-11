@@ -1,0 +1,33 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix :    <http://example.org/oph#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:DiseaseShape
+  a sh:NodeShape ;
+  sh:targetClass :Disease ;
+  sh:property [
+    sh:path :labelKo ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "FR-001: Disease must have exactly one :labelKo." ;
+  ] ;
+  sh:property [
+    sh:path :labelEn ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:datatype xsd:string ;
+    sh:message "FR-001: Disease must have exactly one :labelEn." ;
+  ] ;
+  sh:property [
+    sh:path :triageLevel ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "FR-100: Disease must have exactly one :triageLevel." ;
+  ] ;
+  sh:property [
+    sh:path :hasProfile ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "FR-200: Disease must have exactly one :hasProfile (ScoringProfile)." ;
+  ] .

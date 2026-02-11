@@ -1,0 +1,123 @@
+# 증상 클러스터 정의 — 5대 클러스터 + 12 서브클러스터
+# BACKGROUND.md §1, DESIGN.md §3.1, IMPLEMENTATION_PLAN 1-3b
+# routing_if_any_yes: ER_NOW | SAME_DAY | URGENT | ROUTINE | SELF_CARE
+
+clusters:
+  A:
+    id: A
+    label_ko: "시력 변화 계열"
+    label_en: "Vision change / acuity"
+    routing_if_any_yes: ER_NOW
+    sub_clusters:
+      A1:
+        id: A1
+        label_ko: "갑작 시력저하/시력소실"
+        label_en: "Sudden vision loss"
+        member_tokens: [SuddenVisionLoss, Blur]
+        routing_if_any_yes: ER_NOW
+      A2:
+        id: A2
+        label_ko: "커튼/가림/시야 일부 결손"
+        label_en: "Curtain / visual field defect"
+        member_tokens: [Curtain]
+        routing_if_any_yes: ER_NOW
+      A3:
+        id: A3
+        label_ko: "중심 암점/중심이 비는 느낌"
+        label_en: "Central scotoma"
+        member_tokens: [CentralScotoma]
+        routing_if_any_yes: ER_NOW
+      A4:
+        id: A4
+        label_ko: "왜곡시(직선 휘어짐)"
+        label_en: "Distortion"
+        member_tokens: [Distortion]
+        routing_if_any_yes: URGENT
+      A5:
+        id: A5
+        label_ko: "주변시야 감소/터널시야"
+        label_en: "Peripheral vision loss"
+        member_tokens: [PeripheralLoss]
+        routing_if_any_yes: ROUTINE
+
+  B:
+    id: B
+    label_ko: "통증/광과민/두통-구토 계열"
+    label_en: "Pain / photophobia / headache-nausea"
+    routing_if_any_yes: ER_NOW
+    sub_clusters:
+      B1:
+        id: B1
+        label_ko: "심한 안통(깊은 통증)"
+        label_en: "Severe eye pain"
+        member_tokens: [PainSevere]
+        routing_if_any_yes: ER_NOW
+      B2:
+        id: B2
+        label_ko: "광과민(빛 보면 아픔)"
+        label_en: "Photophobia"
+        member_tokens: [Photophobia]
+        routing_if_any_yes: SAME_DAY
+      B3:
+        id: B3
+        label_ko: "두통/오심/구토 + 눈 통증"
+        label_en: "Headache / nausea-vomiting + eye pain"
+        member_tokens: [NauseaVom, Halo, PainSevere]
+        routing_if_any_yes: ER_NOW
+
+  C:
+    id: C
+    label_ko: "비문증/광시증 계열"
+    label_en: "Floaters / flashes"
+    routing_if_any_yes: ER_NOW
+    sub_clusters:
+      C1:
+        id: C1
+        label_ko: "비문증 급증"
+        label_en: "Sudden increase in floaters"
+        member_tokens: [Floaters, Curtain]
+        routing_if_any_yes: ER_NOW
+      C2:
+        id: C2
+        label_ko: "광시증(번쩍임)"
+        label_en: "Flashes"
+        member_tokens: [Flashes, Floaters]
+        routing_if_any_yes: ER_NOW
+
+  D:
+    id: D
+    label_ko: "감염/각막 위험(특히 렌즈)"
+    label_en: "Infection / corneal risk (contact lens)"
+    routing_if_any_yes: SAME_DAY
+    sub_clusters:
+      D1:
+        id: D1
+        label_ko: "콘택트렌즈 사용자"
+        label_en: "Contact lens wearer at risk"
+        member_tokens: [ContactLensRisk]
+        routing_if_any_yes: SAME_DAY
+      D2:
+        id: D2
+        label_ko: "분비물/고름 + 통증/시력저하"
+        label_en: "Discharge / purulent + pain or vision loss"
+        member_tokens: [Discharge, PainSevere, Photophobia, Blur]
+        routing_if_any_yes: SAME_DAY
+
+  E:
+    id: E
+    label_ko: "복시/안구돌출/신경학적 위험"
+    label_en: "Diplopia / proptosis / neurologic"
+    routing_if_any_yes: URGENT
+    sub_clusters:
+      E1:
+        id: E1
+        label_ko: "복시(겹쳐 보임)"
+        label_en: "Diplopia"
+        member_tokens: [Diplopia]
+        routing_if_any_yes: URGENT
+      E2:
+        id: E2
+        label_ko: "안구돌출/압박"
+        label_en: "Proptosis"
+        member_tokens: [Proptosis]
+        routing_if_any_yes: URGENT

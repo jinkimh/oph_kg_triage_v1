@@ -1,0 +1,197 @@
+# SafetyGate 레드플래그 질문 — BACKGROUND.md §1
+# q_id, cluster_id, text_ko, if_yes_risk_diseases(disease_id), reference_ids
+# Yes 응답 시 해당 질환 위험 → routing_if_any_yes 수준으로 라우팅
+
+questions:
+  # A1: 갑작 시력저하/시력소실
+  - q_id: A1_Q1
+    cluster_id: A1
+    text_ko: "몇 분~몇 시간 내에 갑자기 시력이 떨어졌나요?"
+    if_yes_risk_diseases: [21, 18, 12, 22]
+    reference_ids: [6, 4, 1, 35]
+  - q_id: A1_Q2
+    cluster_id: A1
+    text_ko: "통증 없이 한쪽이 갑자기 안 보이나요?"
+    if_yes_risk_diseases: [21, 18, 12, 22]
+    reference_ids: [6, 4, 1, 35]
+  - q_id: A1_Q3
+    cluster_id: A1
+    text_ko: "시야가 검게 꺼지거나 가려졌나요?"
+    if_yes_risk_diseases: [21, 18, 12, 22]
+    reference_ids: [6, 4, 1, 35]
+
+  # A2: 커튼/가림/시야 일부 결손
+  - q_id: A2_Q1
+    cluster_id: A2
+    text_ko: "시야에 커튼/그늘이 내려오는 느낌이 있나요?"
+    if_yes_risk_diseases: [18]
+    reference_ids: [4, 5]
+  - q_id: A2_Q2
+    cluster_id: A2
+    text_ko: "가려진 범위가 점점 커지나요?"
+    if_yes_risk_diseases: [18]
+    reference_ids: [4, 5]
+
+  # A3: 중심 암점/중심이 비는 느낌
+  - q_id: A3_Q1
+    cluster_id: A3
+    text_ko: "가운데에 검은 점/빈칸이 생겼나요?"
+    if_yes_risk_diseases: [30, 15, 22]
+    reference_ids: [29, 24, 35]
+  - q_id: A3_Q2
+    cluster_id: A3
+    text_ko: "글자 중앙이 뚫리거나 사라져 보이나요?"
+    if_yes_risk_diseases: [30, 15, 22]
+    reference_ids: [29, 24, 35]
+
+  # A4: 왜곡시(직선 휘어짐)
+  - q_id: A4_Q1
+    cluster_id: A4
+    text_ko: "직선이 물결처럼 휘어 보이나요?"
+    if_yes_risk_diseases: [15, 17, 29, 30]
+    reference_ids: [24, 25, 28, 29]
+  - q_id: A4_Q2
+    cluster_id: A4
+    text_ko: "최근 며칠~몇 주 사이에 급격히 심해졌나요?"
+    if_yes_risk_diseases: [15, 17, 29, 30]
+    reference_ids: [24, 25, 28, 29]
+
+  # A5: 주변시야 감소/터널시야
+  - q_id: A5_Q1
+    cluster_id: A5
+    text_ko: "최근 부딪힘/계단 실수가 늘었나요?"
+    if_yes_risk_diseases: [13]
+    reference_ids: [37]
+  - q_id: A5_Q2
+    cluster_id: A5
+    text_ko: "옆이 점점 좁아지는 느낌이 있나요?"
+    if_yes_risk_diseases: [13]
+    reference_ids: [37]
+
+  # B1: 심한 안통
+  - q_id: B1_Q1
+    cluster_id: B1
+    text_ko: "통증이 매우 심해서 눈을 뜨기 어렵나요?"
+    if_yes_risk_diseases: [11, 12, 7, 9]
+    reference_ids: [15, 1, 10, 12]
+  - q_id: B1_Q2
+    cluster_id: B1
+    text_ko: "통증이 머리/턱/얼굴로 퍼지나요?"
+    if_yes_risk_diseases: [11, 12, 7, 9]
+    reference_ids: [15, 1, 10, 12]
+  - q_id: B1_Q3
+    cluster_id: B1
+    text_ko: "통증과 함께 시력저하가 동반되나요?"
+    if_yes_risk_diseases: [11, 12, 7, 9]
+    reference_ids: [15, 1, 10, 12]
+
+  # B2: 광과민
+  - q_id: B2_Q1
+    cluster_id: B2
+    text_ko: "빛을 보면 통증이 악화되나요?"
+    if_yes_risk_diseases: [7, 9, 5, 6, 8]
+    reference_ids: [10, 12, 18, 19, 22]
+  - q_id: B2_Q2
+    cluster_id: B2
+    text_ko: "눈을 뜨기 힘들 정도로 눈부심이 심한가요?"
+    if_yes_risk_diseases: [7, 9, 5, 6, 8]
+    reference_ids: [10, 12, 18, 19, 22]
+
+  # B3: 두통/오심/구토 + 눈 통증
+  - q_id: B3_Q1
+    cluster_id: B3
+    text_ko: "두통과 함께 속이 메스껍거나 토하나요?"
+    if_yes_risk_diseases: [12]
+    reference_ids: [1, 2, 3]
+  - q_id: B3_Q2
+    cluster_id: B3
+    text_ko: "불빛 주변에 무지개 링(halo)이 보이나요?"
+    if_yes_risk_diseases: [12]
+    reference_ids: [1, 2, 3]
+
+  # C1: 비문증 급증
+  - q_id: C1_Q1
+    cluster_id: C1
+    text_ko: "비문이 갑자기 확 늘었나요?"
+    if_yes_risk_diseases: [18, 19, 16]
+    reference_ids: [4, 5, 31]
+  - q_id: C1_Q2
+    cluster_id: C1
+    text_ko: "새로 검은 점/그을음(soot)처럼 보이나요?"
+    if_yes_risk_diseases: [18, 19, 16]
+    reference_ids: [4, 5, 31]
+  - q_id: C1_Q3
+    cluster_id: C1
+    text_ko: "동시에 시야 가림/커튼이 있나요?"
+    if_yes_risk_diseases: [18, 19, 16]
+    reference_ids: [4, 5, 31]
+
+  # C2: 광시증(번쩍임)
+  - q_id: C2_Q1
+    cluster_id: C2
+    text_ko: "어두운 곳/눈 돌릴 때 번쩍임이 있나요?"
+    if_yes_risk_diseases: [18, 19]
+    reference_ids: [4, 5]
+  - q_id: C2_Q2
+    cluster_id: C2
+    text_ko: "번쩍임과 함께 비문 증가가 있나요?"
+    if_yes_risk_diseases: [18, 19]
+    reference_ids: [4, 5]
+
+  # D1: 콘택트렌즈 사용자
+  - q_id: D1_Q1
+    cluster_id: D1
+    text_ko: "렌즈를 낀 채로 잠을 잤나요?"
+    if_yes_risk_diseases: [7]
+    reference_ids: [10, 11]
+  - q_id: D1_Q2
+    cluster_id: D1
+    text_ko: "렌즈 착용 중 통증+광과민+시력저하가 있나요?"
+    if_yes_risk_diseases: [7]
+    reference_ids: [10, 11]
+  - q_id: D1_Q3
+    cluster_id: D1
+    text_ko: "눈에 하얀 점/혼탁이 보이나요?"
+    if_yes_risk_diseases: [7]
+    reference_ids: [10, 11]
+
+  # D2: 분비물/고름 + 통증/시력저하
+  - q_id: D2_Q1
+    cluster_id: D2
+    text_ko: "분비물이 고름처럼 나오나요?"
+    if_yes_risk_diseases: [7, 4]
+    reference_ids: [10, 39]
+  - q_id: D2_Q2
+    cluster_id: D2
+    text_ko: "동시에 시력이 떨어지거나 빛이 너무 아픈가요?"
+    if_yes_risk_diseases: [7, 4]
+    reference_ids: [10, 39]
+
+  # E1: 복시(겹쳐 보임)
+  - q_id: E1_Q1
+    cluster_id: E1
+    text_ko: "한쪽 눈을 가리면 겹침이 사라지나요?(양안 복시)"
+    if_yes_risk_diseases: [23]
+    reference_ids: [46, 47, 48]
+  - q_id: E1_Q2
+    cluster_id: E1
+    text_ko: "복시가 갑자기 시작했나요?"
+    if_yes_risk_diseases: [23]
+    reference_ids: [46, 47, 48]
+  - q_id: E1_Q3
+    cluster_id: E1
+    text_ko: "동시에 심한 두통/신경증상이 있나요?"
+    if_yes_risk_diseases: [23]
+    reference_ids: [46, 47, 48]
+
+  # E2: 안구돌출/압박
+  - q_id: E2_Q1
+    cluster_id: E2
+    text_ko: "눈이 튀어나온 것 같나요?"
+    if_yes_risk_diseases: [23]
+    reference_ids: [46, 47, 48]
+  - q_id: E2_Q2
+    cluster_id: E2
+    text_ko: "통증/시력저하/복시가 함께 있나요?"
+    if_yes_risk_diseases: [23]
+    reference_ids: [46, 47, 48]

@@ -1,0 +1,221 @@
+@prefix :   <http://example.org/oph#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ContactLensRisk a :RiskFactor ; :labelKo "콘택트렌즈 위험" ; :labelEn "Contact lens risk" .
+:DiabetesRisk a :RiskFactor ; :labelKo "당뇨병 위험" ; :labelEn "Diabetes risk" .
+:AutoimmuneRisk a :RiskFactor ; :labelKo "자가면역질환 위험" ; :labelEn "Autoimmune disease risk" .
+:ThyroidRisk a :RiskFactor ; :labelKo "갑상선질환 위험" ; :labelEn "Thyroid disease risk" .
+:TraumaRisk a :RiskFactor ; :labelKo "외상력" ; :labelEn "History of trauma" .
+
+:Disease_DryEye a :Disease ; :labelKo "건성안" ; :labelEn "Dry eye" ; :triageLevel :ROUTINE ; :hasProfile :Profile_DryEye_v1 .
+:Profile_DryEye_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_DryEye_DryBurn, :EI_DryEye_ForeignBodySensation, :EI_DryEye_Blur, :EI_DryEye_Tearing, :EI_DryEye_PainSevere .
+:EI_DryEye_DryBurn a :EvidenceItem ; :evidenceOf :DryBurn ; :weight 3 ; :polarity :positive ; :hasReference :Ref_40 ; prov:wasDerivedFrom :Ref_40 .
+:EI_DryEye_ForeignBodySensation a :EvidenceItem ; :evidenceOf :ForeignBodySensation ; :weight 2 ; :polarity :positive ; :hasReference :Ref_40 ; prov:wasDerivedFrom :Ref_40 .
+:EI_DryEye_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 1 ; :polarity :positive ; :hasReference :Ref_41 ; prov:wasDerivedFrom :Ref_41 .
+:EI_DryEye_Tearing a :EvidenceItem ; :evidenceOf :Tearing ; :weight 1 ; :polarity :positive ; :hasReference :Ref_40 ; prov:wasDerivedFrom :Ref_40 .
+:EI_DryEye_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_40 ; prov:wasDerivedFrom :Ref_40 .
+
+:Disease_Blepharitis a :Disease ; :labelKo "안검염" ; :labelEn "Blepharitis" ; :triageLevel :ROUTINE ; :hasProfile :Profile_Blepharitis_v1 .
+:Profile_Blepharitis_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Blepharitis_LidCrust, :EI_Blepharitis_Itch, :EI_Blepharitis_ForeignBodySensation, :EI_Blepharitis_Redness .
+:EI_Blepharitis_LidCrust a :EvidenceItem ; :evidenceOf :LidCrust ; :weight 3 ; :polarity :positive ; :hasReference :Ref_42 ; prov:wasDerivedFrom :Ref_42 .
+:EI_Blepharitis_Itch a :EvidenceItem ; :evidenceOf :Itch ; :weight 2 ; :polarity :positive ; :hasReference :Ref_42 ; prov:wasDerivedFrom :Ref_42 .
+:EI_Blepharitis_ForeignBodySensation a :EvidenceItem ; :evidenceOf :ForeignBodySensation ; :weight 2 ; :polarity :positive ; :hasReference :Ref_43 ; prov:wasDerivedFrom :Ref_43 .
+:EI_Blepharitis_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 1 ; :polarity :positive ; :hasReference :Ref_42 ; prov:wasDerivedFrom :Ref_42 .
+
+:Disease_AllergicConj a :Disease ; :labelKo "알레르기 결막염" ; :labelEn "Allergic conjunctivitis" ; :triageLevel :ROUTINE ; :hasProfile :Profile_AllergicConj_v1 .
+:Profile_AllergicConj_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_AllergicConj_Itch, :EI_AllergicConj_Tearing, :EI_AllergicConj_Redness, :EI_AllergicConj_Discharge, :EI_AllergicConj_PainSevere .
+:EI_AllergicConj_Itch a :EvidenceItem ; :evidenceOf :Itch ; :weight 3 ; :polarity :positive ; :hasReference :Ref_38 ; prov:wasDerivedFrom :Ref_38 .
+:EI_AllergicConj_Tearing a :EvidenceItem ; :evidenceOf :Tearing ; :weight 2 ; :polarity :positive ; :hasReference :Ref_38 ; prov:wasDerivedFrom :Ref_38 .
+:EI_AllergicConj_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 2 ; :polarity :positive ; :hasReference :Ref_38 ; prov:wasDerivedFrom :Ref_38 .
+:EI_AllergicConj_Discharge a :EvidenceItem ; :evidenceOf :Discharge ; :weight 1 ; :polarity :negative ; :hasReference :Ref_38 ; prov:wasDerivedFrom :Ref_38 .
+:EI_AllergicConj_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_38 ; prov:wasDerivedFrom :Ref_38 .
+
+:Disease_BacterialConj a :Disease ; :labelKo "감염성 결막염" ; :labelEn "Bacterial conjunctivitis" ; :triageLevel :ROUTINE ; :hasProfile :Profile_BacterialConj_v1 .
+:Profile_BacterialConj_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_BacterialConj_Discharge, :EI_BacterialConj_Redness, :EI_BacterialConj_ForeignBodySensation .
+:EI_BacterialConj_Discharge a :EvidenceItem ; :evidenceOf :Discharge ; :weight 3 ; :polarity :positive ; :hasReference :Ref_39 ; prov:wasDerivedFrom :Ref_39 .
+:EI_BacterialConj_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 2 ; :polarity :positive ; :hasReference :Ref_39 ; prov:wasDerivedFrom :Ref_39 .
+:EI_BacterialConj_ForeignBodySensation a :EvidenceItem ; :evidenceOf :ForeignBodySensation ; :weight 1 ; :polarity :positive ; :hasReference :Ref_39 ; prov:wasDerivedFrom :Ref_39 .
+
+:Disease_Abrasion a :Disease ; :labelKo "각막 찰과상" ; :labelEn "Corneal abrasion" ; :triageLevel :SAME_DAY ; :hasProfile :Profile_Abrasion_v1 .
+:Profile_Abrasion_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Abrasion_PainSevere, :EI_Abrasion_ForeignBodySensation, :EI_Abrasion_Photophobia, :EI_Abrasion_Tearing, :EI_Abrasion_Blur, :EI_Abrasion_TraumaRisk .
+:EI_Abrasion_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 3 ; :polarity :positive ; :hasReference :Ref_18 ; prov:wasDerivedFrom :Ref_18 .
+:EI_Abrasion_ForeignBodySensation a :EvidenceItem ; :evidenceOf :ForeignBodySensation ; :weight 2 ; :polarity :positive ; :hasReference :Ref_18 ; prov:wasDerivedFrom :Ref_18 .
+:EI_Abrasion_Photophobia a :EvidenceItem ; :evidenceOf :Photophobia ; :weight 2 ; :polarity :positive ; :hasReference :Ref_18 ; prov:wasDerivedFrom :Ref_18 .
+:EI_Abrasion_Tearing a :EvidenceItem ; :evidenceOf :Tearing ; :weight 2 ; :polarity :positive ; :hasReference :Ref_18 ; prov:wasDerivedFrom :Ref_18 .
+:EI_Abrasion_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 1 ; :polarity :positive ; :hasReference :Ref_18 ; prov:wasDerivedFrom :Ref_18 .
+:EI_Abrasion_TraumaRisk a :EvidenceItem ; :evidenceOf :TraumaRisk ; :weight 2 ; :polarity :positive ; :hasReference :Ref_18 ; prov:wasDerivedFrom :Ref_18 .
+
+:Disease_CornealFB a :Disease ; :labelKo "각막 이물" ; :labelEn "Corneal foreign body" ; :triageLevel :SAME_DAY ; :hasProfile :Profile_CornealFB_v1 .
+:Profile_CornealFB_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_CornealFB_ForeignBodySensation, :EI_CornealFB_PainSevere, :EI_CornealFB_Photophobia, :EI_CornealFB_Tearing, :EI_CornealFB_Blur, :EI_CornealFB_TraumaRisk .
+:EI_CornealFB_ForeignBodySensation a :EvidenceItem ; :evidenceOf :ForeignBodySensation ; :weight 3 ; :polarity :positive ; :hasReference :Ref_19 ; prov:wasDerivedFrom :Ref_19 .
+:EI_CornealFB_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 2 ; :polarity :positive ; :hasReference :Ref_20 ; prov:wasDerivedFrom :Ref_20 .
+:EI_CornealFB_Photophobia a :EvidenceItem ; :evidenceOf :Photophobia ; :weight 2 ; :polarity :positive ; :hasReference :Ref_19 ; prov:wasDerivedFrom :Ref_19 .
+:EI_CornealFB_Tearing a :EvidenceItem ; :evidenceOf :Tearing ; :weight 2 ; :polarity :positive ; :hasReference :Ref_19 ; prov:wasDerivedFrom :Ref_19 .
+:EI_CornealFB_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 1 ; :polarity :positive ; :hasReference :Ref_21 ; prov:wasDerivedFrom :Ref_21 .
+:EI_CornealFB_TraumaRisk a :EvidenceItem ; :evidenceOf :TraumaRisk ; :weight 2 ; :polarity :positive ; :hasReference :Ref_19 ; prov:wasDerivedFrom :Ref_19 .
+
+:Disease_Keratitis a :Disease ; :labelKo "미생물 각막염/각막궤양" ; :labelEn "Corneal ulcer" ; :triageLevel :SAME_DAY ; :hasProfile :Profile_Keratitis_v1 .
+:Profile_Keratitis_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Keratitis_ContactLensRisk, :EI_Keratitis_PainSevere, :EI_Keratitis_Photophobia, :EI_Keratitis_Blur, :EI_Keratitis_Discharge, :EI_Keratitis_Redness .
+:EI_Keratitis_ContactLensRisk a :EvidenceItem ; :evidenceOf :ContactLensRisk ; :weight 3 ; :polarity :positive ; :hasReference :Ref_10 ; prov:wasDerivedFrom :Ref_10 .
+:EI_Keratitis_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 2 ; :polarity :positive ; :hasReference :Ref_10 ; prov:wasDerivedFrom :Ref_10 .
+:EI_Keratitis_Photophobia a :EvidenceItem ; :evidenceOf :Photophobia ; :weight 2 ; :polarity :positive ; :hasReference :Ref_11 ; prov:wasDerivedFrom :Ref_11 .
+:EI_Keratitis_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_10 ; prov:wasDerivedFrom :Ref_10 .
+:EI_Keratitis_Discharge a :EvidenceItem ; :evidenceOf :Discharge ; :weight 2 ; :polarity :positive ; :hasReference :Ref_10 ; prov:wasDerivedFrom :Ref_10 .
+:EI_Keratitis_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 1 ; :polarity :positive ; :hasReference :Ref_11 ; prov:wasDerivedFrom :Ref_11 .
+
+:Disease_HSV a :Disease ; :labelKo "HSV 각막염" ; :labelEn "Herpes simplex keratitis" ; :triageLevel :SAME_DAY ; :hasProfile :Profile_HSV_v1 .
+:Profile_HSV_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_HSV_PainSevere, :EI_HSV_Photophobia, :EI_HSV_Redness, :EI_HSV_Blur .
+:EI_HSV_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 2 ; :polarity :positive ; :hasReference :Ref_22 ; prov:wasDerivedFrom :Ref_22 .
+:EI_HSV_Photophobia a :EvidenceItem ; :evidenceOf :Photophobia ; :weight 2 ; :polarity :positive ; :hasReference :Ref_22 ; prov:wasDerivedFrom :Ref_22 .
+:EI_HSV_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 2 ; :polarity :positive ; :hasReference :Ref_22 ; prov:wasDerivedFrom :Ref_22 .
+:EI_HSV_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_22 ; prov:wasDerivedFrom :Ref_22 .
+
+:Disease_Uveitis a :Disease ; :labelKo "포도막염" ; :labelEn "Uveitis" ; :triageLevel :SAME_DAY ; :hasProfile :Profile_Uveitis_v1 .
+:Profile_Uveitis_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Uveitis_Photophobia, :EI_Uveitis_PainSevere, :EI_Uveitis_Blur, :EI_Uveitis_Redness, :EI_Uveitis_Floaters, :EI_Uveitis_Discharge .
+:EI_Uveitis_Photophobia a :EvidenceItem ; :evidenceOf :Photophobia ; :weight 3 ; :polarity :positive ; :hasReference :Ref_12 ; prov:wasDerivedFrom :Ref_12 .
+:EI_Uveitis_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 2 ; :polarity :positive ; :hasReference :Ref_13 ; prov:wasDerivedFrom :Ref_13 .
+:EI_Uveitis_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_12 ; prov:wasDerivedFrom :Ref_12 .
+:EI_Uveitis_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 2 ; :polarity :positive ; :hasReference :Ref_14 ; prov:wasDerivedFrom :Ref_14 .
+:EI_Uveitis_Floaters a :EvidenceItem ; :evidenceOf :Floaters ; :weight 1 ; :polarity :positive ; :hasReference :Ref_12 ; prov:wasDerivedFrom :Ref_12 .
+:EI_Uveitis_Discharge a :EvidenceItem ; :evidenceOf :Discharge ; :weight 1 ; :polarity :negative ; :hasReference :Ref_12 ; prov:wasDerivedFrom :Ref_12 .
+
+:Disease_Episcleritis a :Disease ; :labelKo "상공막염" ; :labelEn "Episcleritis" ; :triageLevel :ROUTINE ; :hasProfile :Profile_Episcleritis_v1 .
+:Profile_Episcleritis_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Episcleritis_Redness, :EI_Episcleritis_PainMild, :EI_Episcleritis_PainSevere .
+:EI_Episcleritis_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 3 ; :polarity :positive ; :hasReference :Ref_44 ; prov:wasDerivedFrom :Ref_44 .
+:EI_Episcleritis_PainMild a :EvidenceItem ; :evidenceOf :PainMild ; :weight 1 ; :polarity :positive ; :hasReference :Ref_45 ; prov:wasDerivedFrom :Ref_45 .
+:EI_Episcleritis_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 2 ; :polarity :negative ; :hasReference :Ref_44 ; prov:wasDerivedFrom :Ref_44 .
+
+:Disease_Scleritis a :Disease ; :labelKo "공막염" ; :labelEn "Scleritis" ; :triageLevel :SAME_DAY ; :hasProfile :Profile_Scleritis_v1 .
+:Profile_Scleritis_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Scleritis_PainSevere, :EI_Scleritis_Redness, :EI_Scleritis_Photophobia, :EI_Scleritis_Blur, :EI_Scleritis_AutoimmuneRisk .
+:EI_Scleritis_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 3 ; :polarity :positive ; :hasReference :Ref_15 ; prov:wasDerivedFrom :Ref_15 .
+:EI_Scleritis_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 2 ; :polarity :positive ; :hasReference :Ref_16 ; prov:wasDerivedFrom :Ref_16 .
+:EI_Scleritis_Photophobia a :EvidenceItem ; :evidenceOf :Photophobia ; :weight 1 ; :polarity :positive ; :hasReference :Ref_17 ; prov:wasDerivedFrom :Ref_17 .
+:EI_Scleritis_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 1 ; :polarity :positive ; :hasReference :Ref_15 ; prov:wasDerivedFrom :Ref_15 .
+:EI_Scleritis_AutoimmuneRisk a :EvidenceItem ; :evidenceOf :AutoimmuneRisk ; :weight 2 ; :polarity :positive ; :hasReference :Ref_15 ; prov:wasDerivedFrom :Ref_15 .
+
+:Disease_AACG a :Disease ; :labelKo "급성 폐쇄각 녹내장" ; :labelEn "AACG" ; :triageLevel :ER_NOW ; :hasProfile :Profile_AACG_v1 .
+:Profile_AACG_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_AACG_PainSevere, :EI_AACG_Halo, :EI_AACG_NauseaVom, :EI_AACG_Blur, :EI_AACG_Redness, :EI_AACG_Photophobia .
+:EI_AACG_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 3 ; :polarity :positive ; :hasReference :Ref_1 ; prov:wasDerivedFrom :Ref_1 .
+:EI_AACG_Halo a :EvidenceItem ; :evidenceOf :Halo ; :weight 3 ; :polarity :positive ; :hasReference :Ref_1 ; prov:wasDerivedFrom :Ref_1 .
+:EI_AACG_NauseaVom a :EvidenceItem ; :evidenceOf :NauseaVom ; :weight 3 ; :polarity :positive ; :hasReference :Ref_2 ; prov:wasDerivedFrom :Ref_2 .
+:EI_AACG_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_1 ; prov:wasDerivedFrom :Ref_1 .
+:EI_AACG_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 1 ; :polarity :positive ; :hasReference :Ref_1 ; prov:wasDerivedFrom :Ref_1 .
+:EI_AACG_Photophobia a :EvidenceItem ; :evidenceOf :Photophobia ; :weight 1 ; :polarity :positive ; :hasReference :Ref_3 ; prov:wasDerivedFrom :Ref_3 .
+
+:Disease_OAG a :Disease ; :labelKo "개방각 녹내장" ; :labelEn "OAG" ; :triageLevel :ROUTINE ; :hasProfile :Profile_OAG_v1 .
+:Profile_OAG_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_OAG_PeripheralLoss, :EI_OAG_Blur, :EI_OAG_PainSevere, :EI_OAG_Halo .
+:EI_OAG_PeripheralLoss a :EvidenceItem ; :evidenceOf :PeripheralLoss ; :weight 3 ; :polarity :positive ; :hasReference :Ref_37 ; prov:wasDerivedFrom :Ref_37 .
+:EI_OAG_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 1 ; :polarity :positive ; :hasReference :Ref_37 ; prov:wasDerivedFrom :Ref_37 .
+:EI_OAG_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 2 ; :polarity :negative ; :hasReference :Ref_37 ; prov:wasDerivedFrom :Ref_37 .
+:EI_OAG_Halo a :EvidenceItem ; :evidenceOf :Halo ; :weight 1 ; :polarity :negative ; :hasReference :Ref_37 ; prov:wasDerivedFrom :Ref_37 .
+
+:Disease_Cataract a :Disease ; :labelKo "백내장" ; :labelEn "Cataract" ; :triageLevel :ROUTINE ; :hasProfile :Profile_Cataract_v1 .
+:Profile_Cataract_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Cataract_Blur, :EI_Cataract_Glare, :EI_Cataract_Halo, :EI_Cataract_NightWorse, :EI_Cataract_PainSevere .
+:EI_Cataract_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 3 ; :polarity :positive ; :hasReference :Ref_23 ; prov:wasDerivedFrom :Ref_23 .
+:EI_Cataract_Glare a :EvidenceItem ; :evidenceOf :Glare ; :weight 3 ; :polarity :positive ; :hasReference :Ref_23 ; prov:wasDerivedFrom :Ref_23 .
+:EI_Cataract_Halo a :EvidenceItem ; :evidenceOf :Halo ; :weight 2 ; :polarity :positive ; :hasReference :Ref_23 ; prov:wasDerivedFrom :Ref_23 .
+:EI_Cataract_NightWorse a :EvidenceItem ; :evidenceOf :NightWorse ; :weight 2 ; :polarity :positive ; :hasReference :Ref_23 ; prov:wasDerivedFrom :Ref_23 .
+:EI_Cataract_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 2 ; :polarity :negative ; :hasReference :Ref_23 ; prov:wasDerivedFrom :Ref_23 .
+
+:Disease_AMD a :Disease ; :labelKo "AMD" ; :labelEn "AMD" ; :triageLevel :URGENT ; :hasProfile :Profile_AMD_v1 .
+:Profile_AMD_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_AMD_Distortion, :EI_AMD_CentralScotoma, :EI_AMD_Blur, :EI_AMD_PainSevere .
+:EI_AMD_Distortion a :EvidenceItem ; :evidenceOf :Distortion ; :weight 3 ; :polarity :positive ; :hasReference :Ref_24 ; prov:wasDerivedFrom :Ref_24 .
+:EI_AMD_CentralScotoma a :EvidenceItem ; :evidenceOf :CentralScotoma ; :weight 2 ; :polarity :positive ; :hasReference :Ref_24 ; prov:wasDerivedFrom :Ref_24 .
+:EI_AMD_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_24 ; prov:wasDerivedFrom :Ref_24 .
+:EI_AMD_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_24 ; prov:wasDerivedFrom :Ref_24 .
+
+:Disease_DR a :Disease ; :labelKo "당뇨망막병증" ; :labelEn "Diabetic retinopathy" ; :triageLevel :URGENT ; :hasProfile :Profile_DR_v1 .
+:Profile_DR_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_DR_Floaters, :EI_DR_Blur, :EI_DR_DiabetesRisk .
+:EI_DR_Floaters a :EvidenceItem ; :evidenceOf :Floaters ; :weight 2 ; :polarity :positive ; :hasReference :Ref_31 ; prov:wasDerivedFrom :Ref_31 .
+:EI_DR_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_32 ; prov:wasDerivedFrom :Ref_32 .
+:EI_DR_DiabetesRisk a :EvidenceItem ; :evidenceOf :DiabetesRisk ; :weight 3 ; :polarity :positive ; :hasReference :Ref_31 ; prov:wasDerivedFrom :Ref_31 .
+
+:Disease_DME a :Disease ; :labelKo "당뇨황반부종" ; :labelEn "DME" ; :triageLevel :URGENT ; :hasProfile :Profile_DME_v1 .
+:Profile_DME_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_DME_Blur, :EI_DME_Distortion, :EI_DME_DiabetesRisk .
+:EI_DME_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 3 ; :polarity :positive ; :hasReference :Ref_25 ; prov:wasDerivedFrom :Ref_25 .
+:EI_DME_Distortion a :EvidenceItem ; :evidenceOf :Distortion ; :weight 2 ; :polarity :positive ; :hasReference :Ref_26 ; prov:wasDerivedFrom :Ref_26 .
+:EI_DME_DiabetesRisk a :EvidenceItem ; :evidenceOf :DiabetesRisk ; :weight 3 ; :polarity :positive ; :hasReference :Ref_25 ; prov:wasDerivedFrom :Ref_25 .
+
+:Disease_RD a :Disease ; :labelKo "망막박리" ; :labelEn "Retinal detachment" ; :triageLevel :ER_NOW ; :hasProfile :Profile_RD_v1 .
+:Profile_RD_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_RD_Curtain, :EI_RD_Flashes, :EI_RD_Floaters, :EI_RD_Blur, :EI_RD_PainSevere .
+:EI_RD_Curtain a :EvidenceItem ; :evidenceOf :Curtain ; :weight 3 ; :polarity :positive ; :hasReference :Ref_4 ; prov:wasDerivedFrom :Ref_4 .
+:EI_RD_Flashes a :EvidenceItem ; :evidenceOf :Flashes ; :weight 2 ; :polarity :positive ; :hasReference :Ref_5 ; prov:wasDerivedFrom :Ref_5 .
+:EI_RD_Floaters a :EvidenceItem ; :evidenceOf :Floaters ; :weight 2 ; :polarity :positive ; :hasReference :Ref_5 ; prov:wasDerivedFrom :Ref_5 .
+:EI_RD_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_4 ; prov:wasDerivedFrom :Ref_4 .
+:EI_RD_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_4 ; prov:wasDerivedFrom :Ref_4 .
+
+:Disease_PVD a :Disease ; :labelKo "후유리체박리" ; :labelEn "PVD" ; :triageLevel :URGENT ; :hasProfile :Profile_PVD_v1 .
+:Profile_PVD_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_PVD_Floaters, :EI_PVD_Flashes, :EI_PVD_Curtain, :EI_PVD_PainSevere .
+:EI_PVD_Floaters a :EvidenceItem ; :evidenceOf :Floaters ; :weight 3 ; :polarity :positive ; :hasReference :Ref_5 ; prov:wasDerivedFrom :Ref_5 .
+:EI_PVD_Flashes a :EvidenceItem ; :evidenceOf :Flashes ; :weight 2 ; :polarity :positive ; :hasReference :Ref_5 ; prov:wasDerivedFrom :Ref_5 .
+:EI_PVD_Curtain a :EvidenceItem ; :evidenceOf :Curtain ; :weight 1 ; :polarity :positive ; :hasReference :Ref_9 ; prov:wasDerivedFrom :Ref_9 .
+:EI_PVD_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_9 ; prov:wasDerivedFrom :Ref_9 .
+
+:Disease_RVO a :Disease ; :labelKo "망막정맥폐쇄" ; :labelEn "RVO" ; :triageLevel :URGENT ; :hasProfile :Profile_RVO_v1 .
+:Profile_RVO_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_RVO_Blur, :EI_RVO_Floaters, :EI_RVO_SuddenVisionLoss, :EI_RVO_PainSevere .
+:EI_RVO_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 3 ; :polarity :positive ; :hasReference :Ref_33 ; prov:wasDerivedFrom :Ref_33 .
+:EI_RVO_Floaters a :EvidenceItem ; :evidenceOf :Floaters ; :weight 1 ; :polarity :positive ; :hasReference :Ref_34 ; prov:wasDerivedFrom :Ref_34 .
+:EI_RVO_SuddenVisionLoss a :EvidenceItem ; :evidenceOf :SuddenVisionLoss ; :weight 2 ; :polarity :positive ; :hasReference :Ref_33 ; prov:wasDerivedFrom :Ref_33 .
+:EI_RVO_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_33 ; prov:wasDerivedFrom :Ref_33 .
+
+:Disease_RAO a :Disease ; :labelKo "망막동맥폐쇄" ; :labelEn "RAO/CRAO" ; :triageLevel :ER_NOW ; :hasProfile :Profile_RAO_v1 .
+:Profile_RAO_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_RAO_SuddenVisionLoss, :EI_RAO_PainSevere, :EI_RAO_Curtain, :EI_RAO_Floaters, :EI_RAO_Flashes .
+:EI_RAO_SuddenVisionLoss a :EvidenceItem ; :evidenceOf :SuddenVisionLoss ; :weight 3 ; :polarity :positive ; :hasReference :Ref_6 ; prov:wasDerivedFrom :Ref_6 .
+:EI_RAO_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 2 ; :polarity :required_absent ; :hasReference :Ref_6 ; prov:wasDerivedFrom :Ref_6 .
+:EI_RAO_Curtain a :EvidenceItem ; :evidenceOf :Curtain ; :weight 1 ; :polarity :positive ; :hasReference :Ref_7 ; prov:wasDerivedFrom :Ref_7 .
+:EI_RAO_Floaters a :EvidenceItem ; :evidenceOf :Floaters ; :weight 1 ; :polarity :negative ; :hasReference :Ref_6 ; prov:wasDerivedFrom :Ref_6 .
+:EI_RAO_Flashes a :EvidenceItem ; :evidenceOf :Flashes ; :weight 1 ; :polarity :negative ; :hasReference :Ref_6 ; prov:wasDerivedFrom :Ref_6 .
+
+:Disease_ON a :Disease ; :labelKo "시신경염" ; :labelEn "Optic neuritis" ; :triageLevel :SAME_DAY ; :hasProfile :Profile_ON_v1 .
+:Profile_ON_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_ON_PainOnEyeMovement, :EI_ON_Blur, :EI_ON_ColorDesaturation .
+:EI_ON_PainOnEyeMovement a :EvidenceItem ; :evidenceOf :PainOnEyeMovement ; :weight 3 ; :polarity :positive ; :hasReference :Ref_35 ; prov:wasDerivedFrom :Ref_35 .
+:EI_ON_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 3 ; :polarity :positive ; :hasReference :Ref_35 ; prov:wasDerivedFrom :Ref_35 .
+:EI_ON_ColorDesaturation a :EvidenceItem ; :evidenceOf :ColorDesaturation ; :weight 2 ; :polarity :positive ; :hasReference :Ref_36 ; prov:wasDerivedFrom :Ref_36 .
+
+:Disease_TED a :Disease ; :labelKo "갑상선안병증" ; :labelEn "TED" ; :triageLevel :URGENT ; :hasProfile :Profile_TED_v1 .
+:Profile_TED_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_TED_Proptosis, :EI_TED_Diplopia, :EI_TED_DryBurn, :EI_TED_ThyroidRisk .
+:EI_TED_Proptosis a :EvidenceItem ; :evidenceOf :Proptosis ; :weight 3 ; :polarity :positive ; :hasReference :Ref_46 ; prov:wasDerivedFrom :Ref_46 .
+:EI_TED_Diplopia a :EvidenceItem ; :evidenceOf :Diplopia ; :weight 3 ; :polarity :positive ; :hasReference :Ref_47 ; prov:wasDerivedFrom :Ref_47 .
+:EI_TED_DryBurn a :EvidenceItem ; :evidenceOf :DryBurn ; :weight 1 ; :polarity :positive ; :hasReference :Ref_48 ; prov:wasDerivedFrom :Ref_48 .
+:EI_TED_ThyroidRisk a :EvidenceItem ; :evidenceOf :ThyroidRisk ; :weight 3 ; :polarity :positive ; :hasReference :Ref_46 ; prov:wasDerivedFrom :Ref_46 .
+
+:Disease_Keratoconus a :Disease ; :labelKo "원추각막" ; :labelEn "Keratoconus" ; :triageLevel :ROUTINE ; :hasProfile :Profile_Keratoconus_v1 .
+:Profile_Keratoconus_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Keratoconus_Ghosting, :EI_Keratoconus_Glare, :EI_Keratoconus_Blur .
+:EI_Keratoconus_Ghosting a :EvidenceItem ; :evidenceOf :Ghosting ; :weight 3 ; :polarity :positive ; :hasReference :Ref_49 ; prov:wasDerivedFrom :Ref_49 .
+:EI_Keratoconus_Glare a :EvidenceItem ; :evidenceOf :Glare ; :weight 2 ; :polarity :positive ; :hasReference :Ref_49 ; prov:wasDerivedFrom :Ref_49 .
+:EI_Keratoconus_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_49 ; prov:wasDerivedFrom :Ref_49 .
+
+:Disease_Pterygium a :Disease ; :labelKo "익상편" ; :labelEn "Pterygium" ; :triageLevel :ROUTINE ; :hasProfile :Profile_Pterygium_v1 .
+:Profile_Pterygium_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Pterygium_ForeignBodySensation, :EI_Pterygium_Redness, :EI_Pterygium_DryBurn .
+:EI_Pterygium_ForeignBodySensation a :EvidenceItem ; :evidenceOf :ForeignBodySensation ; :weight 2 ; :polarity :positive ; :hasReference :Ref_50 ; prov:wasDerivedFrom :Ref_50 .
+:EI_Pterygium_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 2 ; :polarity :positive ; :hasReference :Ref_50 ; prov:wasDerivedFrom :Ref_50 .
+:EI_Pterygium_DryBurn a :EvidenceItem ; :evidenceOf :DryBurn ; :weight 1 ; :polarity :positive ; :hasReference :Ref_50 ; prov:wasDerivedFrom :Ref_50 .
+
+:Disease_Stye a :Disease ; :labelKo "다래끼" ; :labelEn "Hordeolum/Stye" ; :triageLevel :ROUTINE ; :hasProfile :Profile_Stye_v1 .
+:Profile_Stye_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Stye_LidPainNodule, :EI_Stye_Redness .
+:EI_Stye_LidPainNodule a :EvidenceItem ; :evidenceOf :LidPainNodule ; :weight 3 ; :polarity :positive ; :hasReference :Ref_51 ; prov:wasDerivedFrom :Ref_51 .
+:EI_Stye_Redness a :EvidenceItem ; :evidenceOf :Redness ; :weight 1 ; :polarity :positive ; :hasReference :Ref_52 ; prov:wasDerivedFrom :Ref_52 .
+
+:Disease_Chalazion a :Disease ; :labelKo "콩다래끼" ; :labelEn "Chalazion" ; :triageLevel :ROUTINE ; :hasProfile :Profile_Chalazion_v1 .
+:Profile_Chalazion_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_Chalazion_LidNodule, :EI_Chalazion_PainSevere .
+:EI_Chalazion_LidNodule a :EvidenceItem ; :evidenceOf :LidNodule ; :weight 3 ; :polarity :positive ; :hasReference :Ref_53 ; prov:wasDerivedFrom :Ref_53 .
+:EI_Chalazion_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_53 ; prov:wasDerivedFrom :Ref_53 .
+
+:Disease_TearDuct a :Disease ; :labelKo "눈물길 폐쇄" ; :labelEn "Blocked tear duct" ; :triageLevel :ROUTINE ; :hasProfile :Profile_TearDuct_v1 .
+:Profile_TearDuct_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_TearDuct_Epiphora, :EI_TearDuct_Discharge .
+:EI_TearDuct_Epiphora a :EvidenceItem ; :evidenceOf :Epiphora ; :weight 3 ; :polarity :positive ; :hasReference :Ref_54 ; prov:wasDerivedFrom :Ref_54 .
+:EI_TearDuct_Discharge a :EvidenceItem ; :evidenceOf :Discharge ; :weight 2 ; :polarity :positive ; :hasReference :Ref_54 ; prov:wasDerivedFrom :Ref_54 .
+
+:Disease_ERM a :Disease ; :labelKo "황반주름/망막앞막" ; :labelEn "ERM" ; :triageLevel :URGENT ; :hasProfile :Profile_ERM_v1 .
+:Profile_ERM_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_ERM_Distortion, :EI_ERM_Blur, :EI_ERM_PainSevere .
+:EI_ERM_Distortion a :EvidenceItem ; :evidenceOf :Distortion ; :weight 3 ; :polarity :positive ; :hasReference :Ref_28 ; prov:wasDerivedFrom :Ref_28 .
+:EI_ERM_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_28 ; prov:wasDerivedFrom :Ref_28 .
+:EI_ERM_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_28 ; prov:wasDerivedFrom :Ref_28 .
+
+:Disease_MH a :Disease ; :labelKo "황반원공" ; :labelEn "Macular hole" ; :triageLevel :URGENT ; :hasProfile :Profile_MH_v1 .
+:Profile_MH_v1 a :ScoringProfile ; :version "v1.0" ; :lastModified "2026-02-10T00:00:00Z"^^xsd:dateTime ; :modifiedBy "script" ; :hasEvidence :EI_MH_CentralScotoma, :EI_MH_Distortion, :EI_MH_Blur, :EI_MH_PainSevere .
+:EI_MH_CentralScotoma a :EvidenceItem ; :evidenceOf :CentralScotoma ; :weight 3 ; :polarity :positive ; :hasReference :Ref_29 ; prov:wasDerivedFrom :Ref_29 .
+:EI_MH_Distortion a :EvidenceItem ; :evidenceOf :Distortion ; :weight 2 ; :polarity :positive ; :hasReference :Ref_29 ; prov:wasDerivedFrom :Ref_29 .
+:EI_MH_Blur a :EvidenceItem ; :evidenceOf :Blur ; :weight 2 ; :polarity :positive ; :hasReference :Ref_30 ; prov:wasDerivedFrom :Ref_30 .
+:EI_MH_PainSevere a :EvidenceItem ; :evidenceOf :PainSevere ; :weight 1 ; :polarity :negative ; :hasReference :Ref_29 ; prov:wasDerivedFrom :Ref_29 .

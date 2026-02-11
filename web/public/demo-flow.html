@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>트리아지 웹 흐름 데모</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #0f1419; color: #e6edf3; margin: 0; padding: 1.5rem; }
+    h1 { margin-top: 0; }
+    .step { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .step h2 { margin: 0 0 0.5rem 0; font-size: 1.1rem; color: #58a6ff; }
+    button { background: #238636; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; margin-right: 0.5rem; }
+    button:hover { background: #2ea043; }
+    button:disabled { background: #30363d; cursor: not-allowed; }
+    pre { background: #21262d; padding: 0.75rem; border-radius: 6px; overflow: auto; font-size: 0.85rem; white-space: pre-wrap; }
+    .out { margin-top: 0.5rem; }
+    .ok { color: #3fb950; }
+    .warn { color: #d29922; }
+    .err { color: #f85149; }
+    input, textarea { width: 100%; max-width: 480px; padding: 0.5rem; background: #21262d; border: 1px solid #30363d; border-radius: 6px; color: #e6edf3; }
+    textarea { min-height: 80px; }
+    a { color: #58a6ff; }
+  </style>
+</head>
+<body>
+  <h1>안과 트리아지 KG — 웹 흐름 데모</h1>
+  <p>아래 버튼을 순서대로 눌러 보면, 웹 앱(<a href="/" target="_blank">트리아지 입력</a>, <a href="/explore" target="_blank">KG 탐색</a>)에서 일어나는 요청/응답을 그대로 볼 수 있습니다.</p>
+
+  <div class="step">
+    <h2>1단계: API 상태 확인</h2>
+    <p>웹 앱 로드 시 또는 케이스 이력 페이지에서 호출하는 <code>GET /api/v1/health</code></p>
+    <button type="button" id="btn-health">Health 호출</button>
+    <div id="out-health" class="out"></div>
+  </div>
+
+  <div class="step">
+    <h2>2단계: 트리아지 실행 (메인 플로우)</h2>
+    <p>증상 텍스트 입력 후 "트리아지 실행" 클릭 → <code>POST /api/v1/triage</code></p>
+    <textarea id="input-text" placeholder="증상 설명">무지개 링이 보이고 눈이 터질 듯 아파요, 토할 것 같아요</textarea><br/><br/>
+    <button type="button" id="btn-triage">트리아지 실행</button>
+    <div id="out-triage" class="out"></div>
+  </div>
+
+  <div class="step">
+    <h2>3단계: 질환 목록</h2>
+    <p><code>GET /api/v1/diseases</code> — 정적 질환 목록(선택 사용)</p>
+    <button type="button" id="btn-diseases">Diseases 호출</button>
+    <div id="out-diseases" class="out"></div>
+  </div>
+
+  <div class="step">
+    <h2>4단계: KG 서브그래프 (Fuseki 필요)</h2>
+    <p>KG 탐색 페이지에서 노드 검색 → <code>GET /api/v1/graph/subgraph?node_uri=Disease_RD&depth=2</code></p>
+    <input type="text" id="input-node" value="Disease_RD" placeholder="노드 URI" />
+    <button type="button" id="btn-subgraph">서브그래프 로드</button>
+    <div id="out-subgraph" class="out"></div>
+  </div>
+
+  <script>
+    const API = window.location.port === '5173' ? '' : (window.location.origin.replace(/:\d+$/, ':8000'));
+    function out(id, html, cls) {
+      const el = document.getElementById(id);
+      el.innerHTML = html;
+      el.className = 'out ' + (cls || '');
+    }
+    document.getElementById('btn-health').onclick = async () => {
+      const b = document.getElementById('btn-health');
+      b.disabled = true;
+      try {
+        const r = await fetch(API + '/api/v1/health');
+        const j = await r.json();
+        const ok = j.status === 'ok';
+        out('out-health', '<pre>' + JSON.stringify(j, null, 2) + '</pre>', ok ? 'ok' : 'warn');
+      } catch (e) {
+        out('out-health', '<pre class="err">' + e.message + '</pre>', 'err');
+      }
+      b.disabled = false;
+    };
+    document.getElementById('btn-triage').onclick = async () => {
+      const b = document.getElementById('btn-triage');
+      b.disabled = true;
+      const text = document.getElementById('input-text').value.trim();
+      try {
+        const r = await fetch(API + '/api/v1/triage', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, top_k: 5 })
+        });
+        const j = await r.json();
+        const summary = [
+          'case_id: ' + j.case_id,
+          'final_triage: ' + (j.final_triage?.label_ko || '') + ' (' + (j.final_triage?.level || '') + ')',
+          'extracted: ' + (j.extracted_observations?.length || 0) + '개',
+          'ranking: ' + (j.ranking?.length || 0) + '개 (Fuseki 미연결 시 0)'
+        ].join('\n');
+        out('out-triage', '<pre>' + summary + '\n\n' + JSON.stringify(j, null, 2) + '</pre>');
+      } catch (e) {
+        out('out-triage', '<pre class="err">' + e.message + '</pre>', 'err');
+      }
+      b.disabled = false;
+    };
+    document.getElementById('btn-diseases').onclick = async () => {
+      const b = document.getElementById('btn-diseases');
+      b.disabled = true;
+      try {
+        const r = await fetch(API + '/api/v1/diseases');
+        const j = await r.json();
+        out('out-diseases', '<pre>총 ' + j.length + '개\n' + JSON.stringify(j.slice(0, 5), null, 2) + '\n...</pre>');
+      } catch (e) {
+        out('out-diseases', '<pre class="err">' + e.message + '</pre>', 'err');
+      }
+      b.disabled = false;
+    };
+    document.getElementById('btn-subgraph').onclick = async () => {
+      const b = document.getElementById('btn-subgraph');
+      b.disabled = true;
+      const node = document.getElementById('input-node').value.trim() || 'Disease_RD';
+      try {
+        const r = await fetch(API + '/api/v1/graph/subgraph?node_uri=' + encodeURIComponent(node) + '&depth=2');
+        const j = await r.json();
+        if (j.detail) throw new Error(j.detail);
+        out('out-subgraph', '<pre>nodes: ' + (j.nodes?.length || 0) + ', edges: ' + (j.edges?.length || 0) + '\n' + JSON.stringify(j, null, 2) + '</pre>');
+      } catch (e) {
+        out('out-subgraph', '<pre class="err">' + e.message + '\n(Fuseki 미기동 시 503)</pre>', 'err');
+      }
+      b.disabled = false;
+    };
+  </script>
+</body>
+</html>

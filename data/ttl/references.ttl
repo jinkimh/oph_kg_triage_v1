@@ -1,0 +1,62 @@
+@prefix :   <http://example.org/oph#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# References (54) — FR-504, NFR-505
+# Fuseki graph/references 적재용
+#################################################################
+
+:Ref_1  a :Reference ; :refNumber 1 ; :refSource "AAO" ; :refTitle "What Is Glaucoma?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-glaucoma> .
+:Ref_2  a :Reference ; :refNumber 2 ; :refSource "Cleveland Clinic" ; :refTitle "Angle-Closure Glaucoma: Symptoms & Treatment" ; :refURL <https://my.clevelandclinic.org/health/diseases/angle-closure-glaucoma> .
+:Ref_3  a :Reference ; :refNumber 3 ; :refSource "StatPearls" ; :refTitle "Acute Angle-Closure Glaucoma - StatPearls - NCBI Bookshelf" ; :refURL <https://www.ncbi.nlm.nih.gov/books/NBK430857/> .
+:Ref_4  a :Reference ; :refNumber 4 ; :refSource "AAO" ; :refTitle "Detached Retina" ; :refURL <https://www.aao.org/eye-health/diseases/detached-torn-retina> .
+:Ref_5  a :Reference ; :refNumber 5 ; :refSource "AAO" ; :refTitle "What Are Floaters and Flashes?" ; :refURL <https://www.aao.org/eye-health/diseases/what-are-floaters-flashes> .
+:Ref_6  a :Reference ; :refNumber 6 ; :refSource "AAO" ; :refTitle "What Is a Retinal Artery Occlusion?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-stroke-affecting-eye> .
+:Ref_7  a :Reference ; :refNumber 7 ; :refSource "EyeWiki" ; :refTitle "Retinal Artery Occlusion" ; :refURL <https://eyewiki.org/Retinal_Artery_Occlusion> .
+:Ref_8  a :Reference ; :refNumber 8 ; :refSource "ASRS" ; :refTitle "Retinal Artery Occlusion (fact sheet)" ; :refURL <https://www.asrs.org/content/documents/fact-sheet-29-retinal-artery-occlusion.pdf> .
+:Ref_9  a :Reference ; :refNumber 9 ; :refSource "Foundation Fighting Blindness" ; :refTitle "What Is Posterior Vitreous Detachment?" ; :refURL <https://www.fightingblindness.org/diseases/age-related-macular-degeneration> .
+:Ref_10 a :Reference ; :refNumber 10 ; :refSource "AAO" ; :refTitle "What Is a Corneal Ulcer (Keratitis)?" ; :refURL <https://www.aao.org/eye-health/diseases/corneal-ulcer> .
+:Ref_11 a :Reference ; :refNumber 11 ; :refSource "Moorfields NHS" ; :refTitle "Corneal ulcer / Eye Infections" ; :refURL <https://www.aao.org/eye-health/eye-infections> .
+:Ref_12 a :Reference ; :refNumber 12 ; :refSource "AAO" ; :refTitle "What Is Uveitis?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-uveitis> .
+:Ref_13 a :Reference ; :refNumber 13 ; :refSource "Mayo Clinic" ; :refTitle "Uveitis - Symptoms & causes" ; :refURL <https://www.mayoclinic.org/diseases-conditions/uveitis/symptoms-causes/syc-20378734> .
+:Ref_14 a :Reference ; :refNumber 14 ; :refSource "Cleveland Clinic" ; :refTitle "Uveitis - Symptoms" ; :refURL <https://my.clevelandclinic.org/health/diseases/14414-uveitis> .
+:Ref_15 a :Reference ; :refNumber 15 ; :refSource "AAO" ; :refTitle "What Is Scleritis?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-scleritis> .
+:Ref_16 a :Reference ; :refNumber 16 ; :refSource "EyeWiki" ; :refTitle "Scleritis" ; :refURL <https://eyewiki.org/Scleritis> .
+:Ref_17 a :Reference ; :refNumber 17 ; :refSource "Harvard Health" ; :refTitle "Scleritis A to Z" ; :refURL <https://www.health.harvard.edu/diseases-and-conditions/scleritis-a-to-z> .
+:Ref_18 a :Reference ; :refNumber 18 ; :refSource "AAO" ; :refTitle "Corneal Abrasion" ; :refURL <https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/corneal-abrasion> .
+:Ref_19 a :Reference ; :refNumber 19 ; :refSource "EyeWiki" ; :refTitle "Removal of Corneal Foreign Bodies" ; :refURL <https://eyewiki.org/Removal_of_Corneal_Foreign_Bodies> .
+:Ref_20 a :Reference ; :refNumber 20 ; :refSource "StatPearls" ; :refTitle "Corneal Foreign Body - StatPearls - NCBI Bookshelf" ; :refURL <https://www.ncbi.nlm.nih.gov/books/NBK536977/> .
+:Ref_21 a :Reference ; :refNumber 21 ; :refSource "StatPearls" ; :refTitle "Corneal Foreign Body Removal - StatPearls - NCBI Bookshelf" ; :refURL <https://www.ncbi.nlm.nih.gov/books/NBK554478/> .
+:Ref_22 a :Reference ; :refNumber 22 ; :refSource "AAO" ; :refTitle "Herpes Eye Infections: What is Herpes Keratitis?" ; :refURL <https://www.aao.org/eye-health/diseases/herpes-keratitis> .
+:Ref_23 a :Reference ; :refNumber 23 ; :refSource "Mayo Clinic" ; :refTitle "Cataracts - Symptoms and causes" ; :refURL <https://www.mayoclinic.org/diseases-conditions/cataracts/symptoms-causes/syc-20353790> .
+:Ref_24 a :Reference ; :refNumber 24 ; :refSource "NEI/NIH" ; :refTitle "Age-related Macular Degeneration - Symptoms" ; :refURL <https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/age-related-macular-degeneration> .
+:Ref_25 a :Reference ; :refNumber 25 ; :refSource "AAO" ; :refTitle "What Is Macular Edema?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-macular-edema> .
+:Ref_26 a :Reference ; :refNumber 26 ; :refSource "EyeWiki" ; :refTitle "Diabetic Macular Edema" ; :refURL <https://eyewiki.org/Diabetic_Macular_Edema> .
+:Ref_27 a :Reference ; :refNumber 27 ; :refSource "PMC/NIH" ; :refTitle "Diabetic macular oedema (DMO): an introduction" ; :refURL <https://pmc.ncbi.nlm.nih.gov/articles/PMC11938190/> .
+:Ref_28 a :Reference ; :refNumber 28 ; :refSource "AAO" ; :refTitle "What is a Macular Pucker?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-macular-pucker> .
+:Ref_29 a :Reference ; :refNumber 29 ; :refSource "AAO" ; :refTitle "What Is a Macular Hole?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-macular-hole> .
+:Ref_30 a :Reference ; :refNumber 30 ; :refSource "ASRS" ; :refTitle "Macular Hole - Patients" ; :refURL <https://www.asrs.org/patients/retinal-diseases/4/macular-hole> .
+:Ref_31 a :Reference ; :refNumber 31 ; :refSource "AAO" ; :refTitle "Diabetic Retinopathy: Causes, Symptoms, Treatment" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-diabetic-retinopathy> .
+:Ref_32 a :Reference ; :refNumber 32 ; :refSource "Mayo Clinic" ; :refTitle "Diabetic retinopathy - Symptoms & causes" ; :refURL <https://www.mayoclinic.org/diseases-conditions/diabetic-retinopathy/symptoms-causes/syc-20371611> .
+:Ref_33 a :Reference ; :refNumber 33 ; :refSource "AAO" ; :refTitle "What Is a Retinal Vein Occlusion?" ; :refURL <https://www.aao.org/eye-health/diseases/retinal-vein-occlusion-3> .
+:Ref_34 a :Reference ; :refNumber 34 ; :refSource "AAO" ; :refTitle "What Is Central Retinal Vein Occlusion (CRVO)?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-central-retinal-vein-occlusion> .
+:Ref_35 a :Reference ; :refNumber 35 ; :refSource "AAO" ; :refTitle "What Is Optic Neuritis?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-optic-neuritis> .
+:Ref_36 a :Reference ; :refNumber 36 ; :refSource "Mayo Clinic" ; :refTitle "Optic neuritis - Symptoms & causes" ; :refURL <https://www.mayoclinic.org/diseases-conditions/optic-neuritis/symptoms-causes/syc-20354953> .
+:Ref_37 a :Reference ; :refNumber 37 ; :refSource "NEI/NIH" ; :refTitle "Glaucoma - Open-angle (peripheral vision loss)" ; :refURL <https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/glaucoma> .
+:Ref_38 a :Reference ; :refNumber 38 ; :refSource "AAO" ; :refTitle "Eye Allergies: Why Are My Eyes Itchy?" ; :refURL <https://www.aao.org/eye-health/diseases/allergies> .
+:Ref_39 a :Reference ; :refNumber 39 ; :refSource "AAO" ; :refTitle "Conjunctivitis: What Is Pink Eye?" ; :refURL <https://www.aao.org/eye-health/diseases/pink-eye-conjunctivitis> .
+:Ref_40 a :Reference ; :refNumber 40 ; :refSource "AAO" ; :refTitle "What Is Dry Eye? Symptoms, Causes and Treatment" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-dry-eye> .
+:Ref_41 a :Reference ; :refNumber 41 ; :refSource "AAO Journal" ; :refTitle "Dry Eye Syndrome Preferred Practice Pattern" ; :refURL <https://www.aaojournal.org/article/S0161-6420(24)00012-5/pdf> .
+:Ref_42 a :Reference ; :refNumber 42 ; :refSource "Mayo Clinic" ; :refTitle "Blepharitis - Symptoms & causes" ; :refURL <https://www.mayoclinic.org/diseases-conditions/blepharitis/symptoms-causes/syc-20370141> .
+:Ref_43 a :Reference ; :refNumber 43 ; :refSource "NEI/NIH" ; :refTitle "Blepharitis" ; :refURL <https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/blepharitis> .
+:Ref_44 a :Reference ; :refNumber 44 ; :refSource "EyeWiki" ; :refTitle "Episcleritis" ; :refURL <https://eyewiki.org/Episcleritis> .
+:Ref_45 a :Reference ; :refNumber 45 ; :refSource "Johns Hopkins" ; :refTitle "Episcleritis" ; :refURL <https://www.hopkinsmedicine.org/health/conditions-and-diseases/episcleritis> .
+:Ref_46 a :Reference ; :refNumber 46 ; :refSource "AAO" ; :refTitle "What Is Thyroid Eye Disease (TED)?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-graves-disease> .
+:Ref_47 a :Reference ; :refNumber 47 ; :refSource "EyeWiki" ; :refTitle "Thyroid Eye Disease" ; :refURL <https://eyewiki.org/Thyroid_Eye_Disease> .
+:Ref_48 a :Reference ; :refNumber 48 ; :refSource "StatPearls" ; :refTitle "Thyroid Eye Disease - StatPearls - NCBI Bookshelf" ; :refURL <https://www.ncbi.nlm.nih.gov/books/NBK582134/> .
+:Ref_49 a :Reference ; :refNumber 49 ; :refSource "AAO" ; :refTitle "What Is Keratoconus?" ; :refURL <https://www.aao.org/eye-health/diseases/what-is-keratoconus> .
+:Ref_50 a :Reference ; :refNumber 50 ; :refSource "EyeWiki" ; :refTitle "Pterygium" ; :refURL <https://eyewiki.org/Pterygium> .
+:Ref_51 a :Reference ; :refNumber 51 ; :refSource "AAO" ; :refTitle "What Is the Difference Between a Stye and a Chalazion?" ; :refURL <https://www.aao.org/eye-health/diseases/what-are-chalazia-styes> .
+:Ref_52 a :Reference ; :refNumber 52 ; :refSource "Mayo Clinic" ; :refTitle "Stye (sty) - Symptoms & causes" ; :refURL <https://www.mayoclinic.org/diseases-conditions/sty/symptoms-causes/syc-20378017> .
+:Ref_53 a :Reference ; :refNumber 53 ; :refSource "Cleveland Clinic" ; :refTitle "Chalazion: Symptoms, Causes, Prevention & Treatments" ; :refURL <https://my.clevelandclinic.org/health/diseases/17657-chalazion> .
+:Ref_54 a :Reference ; :refNumber 54 ; :refSource "Mayo Clinic" ; :refTitle "Blocked tear duct - Symptoms & causes" ; :refURL <https://www.mayoclinic.org/diseases-conditions/blocked-tear-duct/symptoms-causes/syc-20351369> .

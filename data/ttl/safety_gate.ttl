@@ -1,0 +1,341 @@
+@prefix :    <http://example.org/oph#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+###############################################################
+# SymptomCluster instances (5 top-level + 12 sub-clusters)
+###############################################################
+
+:Cluster_A a :SymptomCluster ;
+    :labelKo "시력 변화 계열" ;
+    :labelEn "Vision change / acuity" ;
+    :routingLevel :ER_NOW ;
+    :hasSubCluster :Cluster_A1, :Cluster_A2, :Cluster_A3, :Cluster_A4, :Cluster_A5 ;
+    .
+
+:Cluster_A1 a :SymptomCluster ;
+    :labelKo "갑작 시력저하/시력소실" ;
+    :labelEn "Sudden vision loss" ;
+    :routingLevel :ER_NOW ;
+    :hasQuestion :SGQ_A1_Q1, :SGQ_A1_Q2, :SGQ_A1_Q3 ;
+    .
+
+:Cluster_A2 a :SymptomCluster ;
+    :labelKo "커튼/가림/시야 일부 결손" ;
+    :labelEn "Curtain / visual field defect" ;
+    :routingLevel :ER_NOW ;
+    :hasQuestion :SGQ_A2_Q1, :SGQ_A2_Q2 ;
+    .
+
+:Cluster_A3 a :SymptomCluster ;
+    :labelKo "중심 암점/중심이 비는 느낌" ;
+    :labelEn "Central scotoma" ;
+    :routingLevel :ER_NOW ;
+    :hasQuestion :SGQ_A3_Q1, :SGQ_A3_Q2 ;
+    .
+
+:Cluster_A4 a :SymptomCluster ;
+    :labelKo "왜곡시(직선 휘어짐)" ;
+    :labelEn "Distortion" ;
+    :routingLevel :URGENT ;
+    :hasQuestion :SGQ_A4_Q1, :SGQ_A4_Q2 ;
+    .
+
+:Cluster_A5 a :SymptomCluster ;
+    :labelKo "주변시야 감소/터널시야" ;
+    :labelEn "Peripheral vision loss" ;
+    :routingLevel :ROUTINE ;
+    :hasQuestion :SGQ_A5_Q1, :SGQ_A5_Q2 ;
+    .
+
+:Cluster_B a :SymptomCluster ;
+    :labelKo "통증/광과민/두통-구토 계열" ;
+    :labelEn "Pain / photophobia / headache-nausea" ;
+    :routingLevel :ER_NOW ;
+    :hasSubCluster :Cluster_B1, :Cluster_B2, :Cluster_B3 ;
+    .
+
+:Cluster_B1 a :SymptomCluster ;
+    :labelKo "심한 안통(깊은 통증)" ;
+    :labelEn "Severe eye pain" ;
+    :routingLevel :ER_NOW ;
+    :hasQuestion :SGQ_B1_Q1, :SGQ_B1_Q2, :SGQ_B1_Q3 ;
+    .
+
+:Cluster_B2 a :SymptomCluster ;
+    :labelKo "광과민(빛 보면 아픔)" ;
+    :labelEn "Photophobia" ;
+    :routingLevel :SAME_DAY ;
+    :hasQuestion :SGQ_B2_Q1, :SGQ_B2_Q2 ;
+    .
+
+:Cluster_B3 a :SymptomCluster ;
+    :labelKo "두통/오심/구토 + 눈 통증" ;
+    :labelEn "Headache / nausea-vomiting + eye pain" ;
+    :routingLevel :ER_NOW ;
+    :hasQuestion :SGQ_B3_Q1, :SGQ_B3_Q2 ;
+    .
+
+:Cluster_C a :SymptomCluster ;
+    :labelKo "비문증/광시증 계열" ;
+    :labelEn "Floaters / flashes" ;
+    :routingLevel :ER_NOW ;
+    :hasSubCluster :Cluster_C1, :Cluster_C2 ;
+    .
+
+:Cluster_C1 a :SymptomCluster ;
+    :labelKo "비문증 급증" ;
+    :labelEn "Sudden increase in floaters" ;
+    :routingLevel :ER_NOW ;
+    :hasQuestion :SGQ_C1_Q1, :SGQ_C1_Q2, :SGQ_C1_Q3 ;
+    .
+
+:Cluster_C2 a :SymptomCluster ;
+    :labelKo "광시증(번쩍임)" ;
+    :labelEn "Flashes" ;
+    :routingLevel :ER_NOW ;
+    :hasQuestion :SGQ_C2_Q1, :SGQ_C2_Q2 ;
+    .
+
+:Cluster_D a :SymptomCluster ;
+    :labelKo "감염/각막 위험(특히 렌즈)" ;
+    :labelEn "Infection / corneal risk (contact lens)" ;
+    :routingLevel :SAME_DAY ;
+    :hasSubCluster :Cluster_D1, :Cluster_D2 ;
+    .
+
+:Cluster_D1 a :SymptomCluster ;
+    :labelKo "콘택트렌즈 사용자" ;
+    :labelEn "Contact lens wearer at risk" ;
+    :routingLevel :SAME_DAY ;
+    :hasQuestion :SGQ_D1_Q1, :SGQ_D1_Q2, :SGQ_D1_Q3 ;
+    .
+
+:Cluster_D2 a :SymptomCluster ;
+    :labelKo "분비물/고름 + 통증/시력저하" ;
+    :labelEn "Discharge / purulent + pain or vision loss" ;
+    :routingLevel :SAME_DAY ;
+    :hasQuestion :SGQ_D2_Q1, :SGQ_D2_Q2 ;
+    .
+
+:Cluster_E a :SymptomCluster ;
+    :labelKo "복시/안구돌출/신경학적 위험" ;
+    :labelEn "Diplopia / proptosis / neurologic" ;
+    :routingLevel :URGENT ;
+    :hasSubCluster :Cluster_E1, :Cluster_E2 ;
+    .
+
+:Cluster_E1 a :SymptomCluster ;
+    :labelKo "복시(겹쳐 보임)" ;
+    :labelEn "Diplopia" ;
+    :routingLevel :URGENT ;
+    :hasQuestion :SGQ_E1_Q1, :SGQ_E1_Q2, :SGQ_E1_Q3 ;
+    .
+
+:Cluster_E2 a :SymptomCluster ;
+    :labelKo "안구돌출/압박" ;
+    :labelEn "Proptosis" ;
+    :routingLevel :URGENT ;
+    :hasQuestion :SGQ_E2_Q1, :SGQ_E2_Q2 ;
+    .
+
+###############################################################
+# SafetyGateQuestion instances
+###############################################################
+
+:SGQ_A1_Q1 a :SafetyGateQuestion ;
+    :questionText "몇 분~몇 시간 내에 갑자기 시력이 떨어졌나요?" ;
+    :ifYesRiskDisease :Disease_RAO, :Disease_RD, :Disease_AACG, :Disease_ON ;
+    :hasReference :Ref_6, :Ref_4, :Ref_1, :Ref_35 ;
+    .
+
+:SGQ_A1_Q2 a :SafetyGateQuestion ;
+    :questionText "통증 없이 한쪽이 갑자기 안 보이나요?" ;
+    :ifYesRiskDisease :Disease_RAO, :Disease_RD, :Disease_AACG, :Disease_ON ;
+    :hasReference :Ref_6, :Ref_4, :Ref_1, :Ref_35 ;
+    .
+
+:SGQ_A1_Q3 a :SafetyGateQuestion ;
+    :questionText "시야가 검게 꺼지거나 가려졌나요?" ;
+    :ifYesRiskDisease :Disease_RAO, :Disease_RD, :Disease_AACG, :Disease_ON ;
+    :hasReference :Ref_6, :Ref_4, :Ref_1, :Ref_35 ;
+    .
+
+:SGQ_A2_Q1 a :SafetyGateQuestion ;
+    :questionText "시야에 커튼/그늘이 내려오는 느낌이 있나요?" ;
+    :ifYesRiskDisease :Disease_RD ;
+    :hasReference :Ref_4, :Ref_5 ;
+    .
+
+:SGQ_A2_Q2 a :SafetyGateQuestion ;
+    :questionText "가려진 범위가 점점 커지나요?" ;
+    :ifYesRiskDisease :Disease_RD ;
+    :hasReference :Ref_4, :Ref_5 ;
+    .
+
+:SGQ_A3_Q1 a :SafetyGateQuestion ;
+    :questionText "가운데에 검은 점/빈칸이 생겼나요?" ;
+    :ifYesRiskDisease :Disease_MH, :Disease_AMD, :Disease_ON ;
+    :hasReference :Ref_29, :Ref_24, :Ref_35 ;
+    .
+
+:SGQ_A3_Q2 a :SafetyGateQuestion ;
+    :questionText "글자 중앙이 뚫리거나 사라져 보이나요?" ;
+    :ifYesRiskDisease :Disease_MH, :Disease_AMD, :Disease_ON ;
+    :hasReference :Ref_29, :Ref_24, :Ref_35 ;
+    .
+
+:SGQ_A4_Q1 a :SafetyGateQuestion ;
+    :questionText "직선이 물결처럼 휘어 보이나요?" ;
+    :ifYesRiskDisease :Disease_AMD, :Disease_DME, :Disease_ERM, :Disease_MH ;
+    :hasReference :Ref_24, :Ref_25, :Ref_28, :Ref_29 ;
+    .
+
+:SGQ_A4_Q2 a :SafetyGateQuestion ;
+    :questionText "최근 며칠~몇 주 사이에 급격히 심해졌나요?" ;
+    :ifYesRiskDisease :Disease_AMD, :Disease_DME, :Disease_ERM, :Disease_MH ;
+    :hasReference :Ref_24, :Ref_25, :Ref_28, :Ref_29 ;
+    .
+
+:SGQ_A5_Q1 a :SafetyGateQuestion ;
+    :questionText "최근 부딪힘/계단 실수가 늘었나요?" ;
+    :ifYesRiskDisease :Disease_OAG ;
+    :hasReference :Ref_37 ;
+    .
+
+:SGQ_A5_Q2 a :SafetyGateQuestion ;
+    :questionText "옆이 점점 좁아지는 느낌이 있나요?" ;
+    :ifYesRiskDisease :Disease_OAG ;
+    :hasReference :Ref_37 ;
+    .
+
+:SGQ_B1_Q1 a :SafetyGateQuestion ;
+    :questionText "통증이 매우 심해서 눈을 뜨기 어렵나요?" ;
+    :ifYesRiskDisease :Disease_Scleritis, :Disease_AACG, :Disease_Keratitis, :Disease_Uveitis ;
+    :hasReference :Ref_15, :Ref_1, :Ref_10, :Ref_12 ;
+    .
+
+:SGQ_B1_Q2 a :SafetyGateQuestion ;
+    :questionText "통증이 머리/턱/얼굴로 퍼지나요?" ;
+    :ifYesRiskDisease :Disease_Scleritis, :Disease_AACG, :Disease_Keratitis, :Disease_Uveitis ;
+    :hasReference :Ref_15, :Ref_1, :Ref_10, :Ref_12 ;
+    .
+
+:SGQ_B1_Q3 a :SafetyGateQuestion ;
+    :questionText "통증과 함께 시력저하가 동반되나요?" ;
+    :ifYesRiskDisease :Disease_Scleritis, :Disease_AACG, :Disease_Keratitis, :Disease_Uveitis ;
+    :hasReference :Ref_15, :Ref_1, :Ref_10, :Ref_12 ;
+    .
+
+:SGQ_B2_Q1 a :SafetyGateQuestion ;
+    :questionText "빛을 보면 통증이 악화되나요?" ;
+    :ifYesRiskDisease :Disease_Keratitis, :Disease_Uveitis, :Disease_Abrasion, :Disease_CornealFB, :Disease_HSV ;
+    :hasReference :Ref_10, :Ref_12, :Ref_18, :Ref_19, :Ref_22 ;
+    .
+
+:SGQ_B2_Q2 a :SafetyGateQuestion ;
+    :questionText "눈을 뜨기 힘들 정도로 눈부심이 심한가요?" ;
+    :ifYesRiskDisease :Disease_Keratitis, :Disease_Uveitis, :Disease_Abrasion, :Disease_CornealFB, :Disease_HSV ;
+    :hasReference :Ref_10, :Ref_12, :Ref_18, :Ref_19, :Ref_22 ;
+    .
+
+:SGQ_B3_Q1 a :SafetyGateQuestion ;
+    :questionText "두통과 함께 속이 메스껍거나 토하나요?" ;
+    :ifYesRiskDisease :Disease_AACG ;
+    :hasReference :Ref_1, :Ref_2, :Ref_3 ;
+    .
+
+:SGQ_B3_Q2 a :SafetyGateQuestion ;
+    :questionText "불빛 주변에 무지개 링(halo)이 보이나요?" ;
+    :ifYesRiskDisease :Disease_AACG ;
+    :hasReference :Ref_1, :Ref_2, :Ref_3 ;
+    .
+
+:SGQ_C1_Q1 a :SafetyGateQuestion ;
+    :questionText "비문이 갑자기 확 늘었나요?" ;
+    :ifYesRiskDisease :Disease_RD, :Disease_PVD, :Disease_DR ;
+    :hasReference :Ref_4, :Ref_5, :Ref_31 ;
+    .
+
+:SGQ_C1_Q2 a :SafetyGateQuestion ;
+    :questionText "새로 검은 점/그을음(soot)처럼 보이나요?" ;
+    :ifYesRiskDisease :Disease_RD, :Disease_PVD, :Disease_DR ;
+    :hasReference :Ref_4, :Ref_5, :Ref_31 ;
+    .
+
+:SGQ_C1_Q3 a :SafetyGateQuestion ;
+    :questionText "동시에 시야 가림/커튼이 있나요?" ;
+    :ifYesRiskDisease :Disease_RD, :Disease_PVD, :Disease_DR ;
+    :hasReference :Ref_4, :Ref_5, :Ref_31 ;
+    .
+
+:SGQ_C2_Q1 a :SafetyGateQuestion ;
+    :questionText "어두운 곳/눈 돌릴 때 번쩍임이 있나요?" ;
+    :ifYesRiskDisease :Disease_RD, :Disease_PVD ;
+    :hasReference :Ref_4, :Ref_5 ;
+    .
+
+:SGQ_C2_Q2 a :SafetyGateQuestion ;
+    :questionText "번쩍임과 함께 비문 증가가 있나요?" ;
+    :ifYesRiskDisease :Disease_RD, :Disease_PVD ;
+    :hasReference :Ref_4, :Ref_5 ;
+    .
+
+:SGQ_D1_Q1 a :SafetyGateQuestion ;
+    :questionText "렌즈를 낀 채로 잠을 잤나요?" ;
+    :ifYesRiskDisease :Disease_Keratitis ;
+    :hasReference :Ref_10, :Ref_11 ;
+    .
+
+:SGQ_D1_Q2 a :SafetyGateQuestion ;
+    :questionText "렌즈 착용 중 통증+광과민+시력저하가 있나요?" ;
+    :ifYesRiskDisease :Disease_Keratitis ;
+    :hasReference :Ref_10, :Ref_11 ;
+    .
+
+:SGQ_D1_Q3 a :SafetyGateQuestion ;
+    :questionText "눈에 하얀 점/혼탁이 보이나요?" ;
+    :ifYesRiskDisease :Disease_Keratitis ;
+    :hasReference :Ref_10, :Ref_11 ;
+    .
+
+:SGQ_D2_Q1 a :SafetyGateQuestion ;
+    :questionText "분비물이 고름처럼 나오나요?" ;
+    :ifYesRiskDisease :Disease_Keratitis, :Disease_BacterialConj ;
+    :hasReference :Ref_10, :Ref_39 ;
+    .
+
+:SGQ_D2_Q2 a :SafetyGateQuestion ;
+    :questionText "동시에 시력이 떨어지거나 빛이 너무 아픈가요?" ;
+    :ifYesRiskDisease :Disease_Keratitis, :Disease_BacterialConj ;
+    :hasReference :Ref_10, :Ref_39 ;
+    .
+
+:SGQ_E1_Q1 a :SafetyGateQuestion ;
+    :questionText "한쪽 눈을 가리면 겹침이 사라지나요?(양안 복시)" ;
+    :ifYesRiskDisease :Disease_TED ;
+    :hasReference :Ref_46, :Ref_47, :Ref_48 ;
+    .
+
+:SGQ_E1_Q2 a :SafetyGateQuestion ;
+    :questionText "복시가 갑자기 시작했나요?" ;
+    :ifYesRiskDisease :Disease_TED ;
+    :hasReference :Ref_46, :Ref_47, :Ref_48 ;
+    .
+
+:SGQ_E1_Q3 a :SafetyGateQuestion ;
+    :questionText "동시에 심한 두통/신경증상이 있나요?" ;
+    :ifYesRiskDisease :Disease_TED ;
+    :hasReference :Ref_46, :Ref_47, :Ref_48 ;
+    .
+
+:SGQ_E2_Q1 a :SafetyGateQuestion ;
+    :questionText "눈이 튀어나온 것 같나요?" ;
+    :ifYesRiskDisease :Disease_TED ;
+    :hasReference :Ref_46, :Ref_47, :Ref_48 ;
+    .
+
+:SGQ_E2_Q2 a :SafetyGateQuestion ;
+    :questionText "통증/시력저하/복시가 함께 있나요?" ;
+    :ifYesRiskDisease :Disease_TED ;
+    :hasReference :Ref_46, :Ref_47, :Ref_48 ;
+    .

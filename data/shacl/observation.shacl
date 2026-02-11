@@ -1,0 +1,18 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix :   <http://example.org/oph#> .
+
+:ObservationShape
+  a sh:NodeShape ;
+  sh:targetClass :Observation ;
+  sh:property [
+    sh:path :status ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "FR-109: Observation must have exactly one status (present/absent/unknown)." ;
+  ] ;
+  sh:property [
+    sh:path :observedEntity ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:message "FR-002: Observation must have exactly one observedEntity (Finding/RiskFactor/RedFlag)." ;
+  ] .

@@ -1,0 +1,646 @@
+@prefix : <http://example.org/oph#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+
+#################################################################
+# Ontology Header
+#################################################################
+:OphTriageOntology a owl:Ontology ;
+    rdfs:label "Ophthalmic Triage Ontology"@en ;
+    rdfs:label "안과 트리아지 온톨로지"@ko ;
+    rdfs:comment "안과 증상 기반 트리아지를 위한 온톨로지 (v1.0). 30개 질환, ~35개 증상 토큰, 가중치 기반 스코어링 프로파일을 구조화한다."@ko ;
+    owl:versionInfo "1.0" ;
+    prov:generatedAtTime "2026-02-10T00:00:00Z"^^xsd:dateTime .
+
+#################################################################
+# 1. Core Classes (14개) — FR-001
+#################################################################
+:Disease             a owl:Class ;
+    rdfs:label "Disease"@en , "질환"@ko ;
+    rdfs:comment "안과 질환 (30개)"@ko .
+
+:Finding             a owl:Class ;
+    rdfs:label "Finding"@en , "소견"@ko ;
+    rdfs:comment "증상 또는 진찰 소견"@ko .
+
+:RiskFactor          a owl:Class ;
+    rdfs:label "Risk Factor"@en , "위험인자"@ko ;
+    rdfs:comment "질환 위험을 높이는 인자 (예: 콘택트렌즈 착용)"@ko .
+
+:RedFlag             a owl:Class ;
+    rdfs:label "Red Flag"@en , "레드플래그"@ko ;
+    rdfs:comment "즉시 조치가 필요한 위험 징후"@ko .
+
+:SymptomCluster      a owl:Class ;
+    rdfs:label "Symptom Cluster"@en , "증상 클러스터"@ko ;
+    rdfs:comment "관련 증상들의 그룹 (5대 클러스터 + 12 서브클러스터)"@ko .
+
+:SafetyGateQuestion  a owl:Class ;
+    rdfs:label "Safety Gate Question"@en , "세이프티게이트 질문"@ko ;
+    rdfs:comment "레드플래그 확인을 위한 Yes/No 질문"@ko .
+
+:TemporalPattern     a owl:Class ;
+    rdfs:label "Temporal Pattern"@en , "시간 패턴"@ko ;
+    rdfs:comment "증상의 시간적 경과 패턴"@ko .
+
+:Laterality          a owl:Class ;
+    rdfs:label "Laterality"@en , "측성"@ko ;
+    rdfs:comment "증상의 좌우 측성"@ko .
+
+:ScoringProfile      a owl:Class ;
+    rdfs:label "Scoring Profile"@en , "스코어링 프로파일"@ko ;
+    rdfs:comment "질환별 가중치 프로파일 (EvidenceItem 집합)"@ko .
+
+:EvidenceItem        a owl:Class ;
+    rdfs:label "Evidence Item"@en , "근거항목"@ko ;
+    rdfs:comment "특정 소견/위험인자에 대한 가중치와 극성 정보"@ko .
+
+:Reference           a owl:Class ;
+    rdfs:label "Reference"@en , "참조문헌"@ko ;
+    rdfs:comment "근거 출처 (의학 문헌, 가이드라인 등)"@ko .
+
+:PatientCase         a owl:Class ;
+    rdfs:label "Patient Case"@en , "환자 케이스"@ko ;
+    rdfs:comment "환자의 증상 입력 및 트리아지 결과를 포함하는 케이스"@ko .
+
+:Observation         a owl:Class ;
+    rdfs:label "Observation"@en , "관찰"@ko ;
+    rdfs:comment "케이스에서 관찰/보고된 개별 소견 (상태, 경과, 측성 포함)"@ko .
+
+:SafetyGateResponse  a owl:Class ;
+    rdfs:label "Safety Gate Response"@en , "세이프티게이트 응답"@ko ;
+    rdfs:comment "세이프티게이트 질문에 대한 Yes/No 응답"@ko .
+
+#################################################################
+# 2. Rule Hierarchy — FR-210
+#################################################################
+:Rule                a owl:Class ;
+    rdfs:label "Rule"@en , "규칙"@ko ;
+    rdfs:comment "트리아지 규칙 (추상 클래스)"@ko .
+
+:OverrideRule        a owl:Class ;
+    rdfs:subClassOf :Rule ;
+    rdfs:label "Override Rule"@en , "오버라이드 규칙"@ko ;
+    rdfs:comment "질환 간 우선순위를 조정하는 규칙"@ko .
+
+:RoutingRule         a owl:Class ;
+    rdfs:subClassOf :Rule ;
+    rdfs:label "Routing Rule"@en , "라우팅 규칙"@ko ;
+    rdfs:comment "SafetyGate 기반 긴급 라우팅 결정 규칙"@ko .
+
+#################################################################
+# 3. Condition Class — FR-203, FR-210
+#################################################################
+:Condition           a owl:Class ;
+    rdfs:label "Condition"@en , "조건"@ko ;
+    rdfs:comment "EvidenceItem 또는 Rule의 적용 조건"@ko .
+
+#################################################################
+# 4. Enumerations (NamedIndividual)
+#################################################################
+
+# --- ObservationStatus (FR-109) ---
+:ObservationStatus   a owl:Class ;
+    rdfs:label "Observation Status"@en ;
+    rdfs:comment "3-valued observation status"@en .
+
+:present             a owl:NamedIndividual , :ObservationStatus ;
+    rdfs:label "present"@en , "존재"@ko .
+
+:absent              a owl:NamedIndividual , :ObservationStatus ;
+    rdfs:label "absent"@en , "부재"@ko .
+
+:unknown             a owl:NamedIndividual , :ObservationStatus ;
+    rdfs:label "unknown"@en , "불명"@ko .
+
+# --- Polarity (FR-202) ---
+:Polarity            a owl:Class ;
+    rdfs:label "Polarity"@en ;
+    rdfs:comment "EvidenceItem의 극성"@en .
+
+:positive            a owl:NamedIndividual , :Polarity ;
+    rdfs:label "positive"@en .
+
+:negative            a owl:NamedIndividual , :Polarity ;
+    rdfs:label "negative"@en .
+
+:required_absent     a owl:NamedIndividual , :Polarity ;
+    rdfs:label "required_absent"@en .
+
+# --- TriageLevel (OR-102) ---
+:TriageLevel         a owl:Class ;
+    rdfs:label "Triage Level"@en , "트리아지 수준"@ko .
+
+:ER_NOW              a owl:NamedIndividual , :TriageLevel ;
+    rdfs:label "ER NOW"@en , "즉시 응급실"@ko .
+
+:SAME_DAY            a owl:NamedIndividual , :TriageLevel ;
+    rdfs:label "Same Day"@en , "당일 진료"@ko .
+
+:URGENT              a owl:NamedIndividual , :TriageLevel ;
+    rdfs:label "Urgent"@en , "긴급"@ko .
+
+:ROUTINE             a owl:NamedIndividual , :TriageLevel ;
+    rdfs:label "Routine"@en , "일반"@ko .
+
+:SELF_CARE           a owl:NamedIndividual , :TriageLevel ;
+    rdfs:label "Self Care"@en , "자가 관리"@ko .
+
+# --- TemporalPattern (IR-003) ---
+:Acute               a owl:NamedIndividual , :TemporalPattern ;
+    rdfs:label "Acute"@en , "급성"@ko .
+
+:Subacute            a owl:NamedIndividual , :TemporalPattern ;
+    rdfs:label "Subacute"@en , "아급성"@ko .
+
+:Chronic             a owl:NamedIndividual , :TemporalPattern ;
+    rdfs:label "Chronic"@en , "만성"@ko .
+
+:Gradual             a owl:NamedIndividual , :TemporalPattern ;
+    rdfs:label "Gradual"@en , "점진적"@ko .
+
+:UnknownTemporal     a owl:NamedIndividual , :TemporalPattern ;
+    rdfs:label "Unknown Temporal"@en , "불명 (시간)"@ko .
+
+# --- Laterality (IR-003) ---
+:Unilateral          a owl:NamedIndividual , :Laterality ;
+    rdfs:label "Unilateral"@en , "단안"@ko .
+
+:Bilateral           a owl:NamedIndividual , :Laterality ;
+    rdfs:label "Bilateral"@en , "양안"@ko .
+
+:UnknownLaterality   a owl:NamedIndividual , :Laterality ;
+    rdfs:label "Unknown Laterality"@en , "불명 (측성)"@ko .
+
+#################################################################
+# 5. Finding Hierarchy — FR-004
+#################################################################
+
+# --- Pain ---
+:Pain                a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Pain"@en , "통증"@ko .
+
+:PainSevere          a owl:Class ;
+    rdfs:subClassOf :Pain ;
+    rdfs:label "Severe Eye Pain"@en , "심한 안통"@ko .
+
+:PainMild            a owl:Class ;
+    rdfs:subClassOf :Pain ;
+    rdfs:label "Mild Eye Pain"@en , "경미한 안통"@ko .
+
+:PainOnEyeMovement   a owl:Class ;
+    rdfs:subClassOf :Pain ;
+    rdfs:label "Pain on Eye Movement"@en , "눈 움직임 통증"@ko .
+
+# --- VisualSymptom ---
+:VisualSymptom       a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Visual Symptom"@en , "시각 증상"@ko .
+
+:Blur                a owl:Class ;
+    rdfs:subClassOf :VisualSymptom ;
+    rdfs:label "Blur"@en , "시야 흐림"@ko .
+
+:CentralScotoma      a owl:Class ;
+    rdfs:subClassOf :VisualSymptom ;
+    rdfs:label "Central Scotoma"@en , "중심 암점"@ko .
+
+:PeripheralLoss      a owl:Class ;
+    rdfs:subClassOf :VisualSymptom ;
+    rdfs:label "Peripheral Vision Loss"@en , "주변 시야 감소"@ko .
+
+:Distortion          a owl:Class ;
+    rdfs:subClassOf :VisualSymptom ;
+    rdfs:label "Distortion"@en , "왜곡시"@ko .
+
+:ColorDesaturation   a owl:Class ;
+    rdfs:subClassOf :VisualSymptom ;
+    rdfs:label "Color Desaturation"@en , "색감 저하"@ko .
+
+:SuddenVisionLoss    a owl:Class ;
+    rdfs:subClassOf :VisualSymptom ;
+    rdfs:label "Sudden Vision Loss"@en , "갑작 시력 소실"@ko .
+
+# --- RetinalSymptom ---
+:RetinalSymptom      a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Retinal Symptom"@en , "망막 증상"@ko .
+
+:Floaters            a owl:Class ;
+    rdfs:subClassOf :RetinalSymptom ;
+    rdfs:label "Floaters"@en , "비문증"@ko .
+
+:Flashes             a owl:Class ;
+    rdfs:subClassOf :RetinalSymptom ;
+    rdfs:label "Flashes"@en , "광시증"@ko .
+
+:Curtain             a owl:Class ;
+    rdfs:subClassOf :RetinalSymptom ;
+    rdfs:label "Curtain"@en , "커튼/시야 가림"@ko .
+
+# --- OcularSurfaceSymptom ---
+:OcularSurfaceSymptom a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Ocular Surface Symptom"@en , "안표면 증상"@ko .
+
+:ForeignBodySensation a owl:Class ;
+    rdfs:subClassOf :OcularSurfaceSymptom ;
+    rdfs:label "Foreign Body Sensation"@en , "이물감"@ko .
+
+:Tearing             a owl:Class ;
+    rdfs:subClassOf :OcularSurfaceSymptom ;
+    rdfs:label "Tearing"@en , "눈물"@ko .
+
+:Discharge           a owl:Class ;
+    rdfs:subClassOf :OcularSurfaceSymptom ;
+    rdfs:label "Discharge"@en , "분비물"@ko .
+
+:Itch                a owl:Class ;
+    rdfs:subClassOf :OcularSurfaceSymptom ;
+    rdfs:label "Itch"@en , "가려움"@ko .
+
+:DryBurn             a owl:Class ;
+    rdfs:subClassOf :OcularSurfaceSymptom ;
+    rdfs:label "Dry/Burning"@en , "건조/화끈감"@ko .
+
+# --- OpticalSymptom ---
+:OpticalSymptom      a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Optical Symptom"@en , "광학 증상"@ko .
+
+:Halo                a owl:Class ;
+    rdfs:subClassOf :OpticalSymptom ;
+    rdfs:label "Halo"@en , "빛 번짐(무지개)"@ko .
+
+:Glare               a owl:Class ;
+    rdfs:subClassOf :OpticalSymptom ;
+    rdfs:label "Glare"@en , "눈부심"@ko .
+
+:Ghosting            a owl:Class ;
+    rdfs:subClassOf :OpticalSymptom ;
+    rdfs:label "Ghosting"@en , "고스팅/겹침"@ko .
+
+:NightWorse          a owl:Class ;
+    rdfs:subClassOf :OpticalSymptom ;
+    rdfs:label "Night Vision Worse"@en , "야간 시력 악화"@ko .
+
+# --- LidSymptom ---
+:LidSymptom          a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Lid Symptom"@en , "눈꺼풀 증상"@ko .
+
+:LidPainNodule       a owl:Class ;
+    rdfs:subClassOf :LidSymptom ;
+    rdfs:label "Lid Pain/Nodule"@en , "눈꺼풀 통증/결절"@ko .
+
+:LidNodule           a owl:Class ;
+    rdfs:subClassOf :LidSymptom ;
+    rdfs:label "Lid Nodule"@en , "눈꺼풀 결절 (무통)"@ko .
+
+:LidCrust            a owl:Class ;
+    rdfs:subClassOf :LidSymptom ;
+    rdfs:label "Lid Crust"@en , "눈꺼풀 딱지/비늘"@ko .
+
+# --- OcularMotility ---
+:OcularMotility      a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Ocular Motility"@en , "안구 운동 이상"@ko .
+
+:Diplopia            a owl:Class ;
+    rdfs:subClassOf :OcularMotility ;
+    rdfs:label "Diplopia"@en , "복시"@ko .
+
+:Proptosis           a owl:Class ;
+    rdfs:subClassOf :OcularMotility ;
+    rdfs:label "Proptosis"@en , "안구 돌출"@ko .
+
+# --- General Findings (카테고리에 걸치는 증상) ---
+:Photophobia         a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Photophobia"@en , "광과민"@ko .
+
+:Redness             a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Redness"@en , "충혈"@ko .
+
+:NauseaVom           a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Nausea/Vomiting"@en , "오심/구토"@ko .
+
+:Epiphora            a owl:Class ;
+    rdfs:subClassOf :Finding ;
+    rdfs:label "Epiphora"@en , "눈물 고임"@ko .
+
+#################################################################
+# 6. Object Properties (17개) — FR-002
+#################################################################
+
+# Disease → ScoringProfile
+:hasProfile          a owl:ObjectProperty ;
+    rdfs:label "has profile"@en ;
+    rdfs:domain :Disease ;
+    rdfs:range :ScoringProfile .
+
+# ScoringProfile → EvidenceItem
+:hasEvidence         a owl:ObjectProperty ;
+    rdfs:label "has evidence"@en ;
+    rdfs:domain :ScoringProfile ;
+    rdfs:range :EvidenceItem .
+
+# EvidenceItem → Finding | RiskFactor | RedFlag
+:evidenceOf          a owl:ObjectProperty ;
+    rdfs:label "evidence of"@en ;
+    rdfs:domain :EvidenceItem ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( :Finding :RiskFactor :RedFlag ) ] .
+
+# 다방면 → Reference
+:hasReference        a owl:ObjectProperty ;
+    rdfs:label "has reference"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Disease :EvidenceItem :SafetyGateQuestion :Rule ) ] ;
+    rdfs:range :Reference .
+
+# Finding/RiskFactor → SymptomCluster
+:belongsToCluster    a owl:ObjectProperty ;
+    rdfs:label "belongs to cluster"@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( :Finding :RiskFactor ) ] ;
+    rdfs:range :SymptomCluster .
+
+# SymptomCluster → SymptomCluster
+:hasSubCluster       a owl:ObjectProperty ;
+    rdfs:label "has sub-cluster"@en ;
+    rdfs:domain :SymptomCluster ;
+    rdfs:range :SymptomCluster .
+
+# SymptomCluster → SafetyGateQuestion
+:hasQuestion         a owl:ObjectProperty ;
+    rdfs:label "has question"@en ;
+    rdfs:domain :SymptomCluster ;
+    rdfs:range :SafetyGateQuestion .
+
+# SafetyGateQuestion → Disease
+:ifYesRiskDisease    a owl:ObjectProperty ;
+    rdfs:label "if yes risk disease"@en ;
+    rdfs:domain :SafetyGateQuestion ;
+    rdfs:range :Disease .
+
+# PatientCase → Observation
+:hasObservation      a owl:ObjectProperty ;
+    rdfs:label "has observation"@en ;
+    rdfs:domain :PatientCase ;
+    rdfs:range :Observation .
+
+# Observation → Finding | RiskFactor | RedFlag
+:observedEntity      a owl:ObjectProperty ;
+    rdfs:label "observed entity"@en ;
+    rdfs:domain :Observation ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( :Finding :RiskFactor :RedFlag ) ] .
+
+# PatientCase → SafetyGateResponse
+:hasSafetyGateResponse a owl:ObjectProperty ;
+    rdfs:label "has safety gate response"@en ;
+    rdfs:domain :PatientCase ;
+    rdfs:range :SafetyGateResponse .
+
+# SafetyGateResponse → SafetyGateQuestion
+:answeredQuestion    a owl:ObjectProperty ;
+    rdfs:label "answered question"@en ;
+    rdfs:domain :SafetyGateResponse ;
+    rdfs:range :SafetyGateQuestion .
+
+# EvidenceItem → Condition
+:hasCondition        a owl:ObjectProperty ;
+    rdfs:label "has condition"@en ;
+    rdfs:domain :EvidenceItem ;
+    rdfs:range :Condition .
+
+# Rule → Disease
+:appliesToDisease    a owl:ObjectProperty ;
+    rdfs:label "applies to disease"@en ;
+    rdfs:domain :Rule ;
+    rdfs:range :Disease .
+
+# Rule → Condition
+:appliesWhen         a owl:ObjectProperty ;
+    rdfs:label "applies when"@en ;
+    rdfs:domain :Rule ;
+    rdfs:range :Condition .
+
+# EvidenceItem → Polarity (FR-202)
+:polarity            a owl:ObjectProperty ;
+    rdfs:label "polarity"@en ;
+    rdfs:domain :EvidenceItem ;
+    rdfs:range :Polarity .
+
+# Observation → ObservationStatus (FR-109)
+:status              a owl:ObjectProperty ;
+    rdfs:label "status"@en ;
+    rdfs:domain :Observation ;
+    rdfs:range :ObservationStatus .
+
+# Observation → TemporalPattern
+:onset               a owl:ObjectProperty ;
+    rdfs:label "onset"@en ;
+    rdfs:domain :Observation ;
+    rdfs:range :TemporalPattern .
+
+# Observation → Laterality
+:laterality          a owl:ObjectProperty ;
+    rdfs:label "laterality"@en ;
+    rdfs:domain :Observation ;
+    rdfs:range :Laterality .
+
+# Disease → TriageLevel (OR-102)
+:triageLevel         a owl:ObjectProperty ;
+    rdfs:label "triage level"@en ;
+    rdfs:domain :Disease ;
+    rdfs:range :TriageLevel .
+
+# SymptomCluster → TriageLevel (FR-307)
+:routingLevel        a owl:ObjectProperty ;
+    rdfs:label "routing level"@en ;
+    rdfs:domain :SymptomCluster ;
+    rdfs:range :TriageLevel .
+
+#################################################################
+# 7. Data Properties (15개) — FR-003
+#################################################################
+
+# EvidenceItem weight
+:weight              a owl:DatatypeProperty ;
+    rdfs:label "weight"@en ;
+    rdfs:domain :EvidenceItem ;
+    rdfs:range xsd:integer .
+
+# Observation severity
+:severity            a owl:DatatypeProperty ;
+    rdfs:label "severity"@en ;
+    rdfs:domain :Observation ;
+    rdfs:range xsd:string .
+
+# Observation confidence
+:confidence          a owl:DatatypeProperty ;
+    rdfs:label "confidence"@en ;
+    rdfs:domain :Observation ;
+    rdfs:range xsd:float .
+
+# Observation source text
+:sourceText          a owl:DatatypeProperty ;
+    rdfs:label "source text"@en ;
+    rdfs:domain :Observation ;
+    rdfs:range xsd:string .
+
+# SafetyGateQuestion text
+:questionText        a owl:DatatypeProperty ;
+    rdfs:label "question text"@en ;
+    rdfs:domain :SafetyGateQuestion ;
+    rdfs:range xsd:string .
+
+# SafetyGateResponse answer
+:answer              a owl:DatatypeProperty ;
+    rdfs:label "answer"@en ;
+    rdfs:domain :SafetyGateResponse ;
+    rdfs:range xsd:boolean .
+
+# Labels (한국어/영어)
+:labelKo             a owl:DatatypeProperty ;
+    rdfs:label "Korean label"@en ;
+    rdfs:range xsd:string .
+
+:labelEn             a owl:DatatypeProperty ;
+    rdfs:label "English label"@en ;
+    rdfs:range xsd:string .
+
+# Reference fields
+:refNumber           a owl:DatatypeProperty ;
+    rdfs:label "reference number"@en ;
+    rdfs:domain :Reference ;
+    rdfs:range xsd:integer .
+
+:refSource           a owl:DatatypeProperty ;
+    rdfs:label "reference source"@en ;
+    rdfs:domain :Reference ;
+    rdfs:range xsd:string .
+
+:refTitle            a owl:DatatypeProperty ;
+    rdfs:label "reference title"@en ;
+    rdfs:domain :Reference ;
+    rdfs:range xsd:string .
+
+:refURL              a owl:DatatypeProperty ;
+    rdfs:label "reference URL"@en ;
+    rdfs:domain :Reference ;
+    rdfs:range xsd:anyURI .
+
+# ScoringProfile metadata
+:version             a owl:DatatypeProperty ;
+    rdfs:label "version"@en ;
+    rdfs:domain :ScoringProfile ;
+    rdfs:range xsd:string .
+
+:lastModified        a owl:DatatypeProperty ;
+    rdfs:label "last modified"@en ;
+    rdfs:domain :ScoringProfile ;
+    rdfs:range xsd:dateTime .
+
+:modifiedBy          a owl:DatatypeProperty ;
+    rdfs:label "modified by"@en ;
+    rdfs:domain :ScoringProfile ;
+    rdfs:range xsd:string .
+
+# Rule priority (FR-210)
+:rulePriority        a owl:DatatypeProperty ;
+    rdfs:label "rule priority"@en ;
+    rdfs:domain :Rule ;
+    rdfs:range xsd:integer .
+
+#################################################################
+# 8. Condition Properties — FR-203
+#################################################################
+:condOnset           a owl:ObjectProperty ;
+    rdfs:label "condition onset"@en ;
+    rdfs:domain :Condition ;
+    rdfs:range :TemporalPattern .
+
+:condLaterality      a owl:ObjectProperty ;
+    rdfs:label "condition laterality"@en ;
+    rdfs:domain :Condition ;
+    rdfs:range :Laterality .
+
+:condModifier        a owl:DatatypeProperty ;
+    rdfs:label "condition modifier"@en ;
+    rdfs:domain :Condition ;
+    rdfs:range xsd:string .
+
+:condFindingPresent  a owl:ObjectProperty ;
+    rdfs:label "condition finding present"@en ;
+    rdfs:domain :Condition ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( :Finding :RiskFactor :RedFlag ) ] .
+
+:condRequiresAll     a owl:ObjectProperty ;
+    rdfs:label "condition requires all"@en ;
+    rdfs:comment "여러 개 지정 시 AND 의미"@ko ;
+    rdfs:domain :Condition ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( :Finding :RiskFactor :RedFlag ) ] .
+
+#################################################################
+# 9. OWL Constraints — FR-005/006
+#################################################################
+
+# ScoringProfile → hasEvidence only EvidenceItem
+:ScoringProfile rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :hasEvidence ;
+    owl:allValuesFrom :EvidenceItem
+] .
+
+# Disease → hasProfile exactly 1 ScoringProfile
+:Disease rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :hasProfile ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :ScoringProfile
+] .
+
+# Observation → observedEntity exactly 1
+:Observation rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :observedEntity ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass [ a owl:Class ; owl:unionOf ( :Finding :RiskFactor :RedFlag ) ]
+] .
+
+# Observation → status exactly 1 (FR-109)
+:Observation rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :status ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :ObservationStatus
+] .
+
+# EvidenceItem → evidenceOf exactly 1
+:EvidenceItem rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :evidenceOf ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass [ a owl:Class ; owl:unionOf ( :Finding :RiskFactor :RedFlag ) ]
+] .
+
+# EvidenceItem → polarity exactly 1
+:EvidenceItem rdfs:subClassOf [
+    a owl:Restriction ;
+    owl:onProperty :polarity ;
+    owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+    owl:onClass :Polarity
+] .
+
+#################################################################
+# 10. PROV-O Hooks — FR-507
+#################################################################
+# Use prov:wasDerivedFrom between EvidenceItem and Reference
+# prov:wasDerivedFrom is used directly in profiles.ttl instances

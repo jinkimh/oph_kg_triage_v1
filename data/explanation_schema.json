@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExplanationTrace",
+  "description": "OR-003 설명 가능 트리아지 출력 — 질환별 점수·기여도·참조문헌",
+  "type": "object",
+  "properties": {
+    "disease": { "type": "string", "description": "질환명(한글)" },
+    "disease_en": { "type": "string", "description": "질환명(영문)" },
+    "disease_id": { "type": "integer", "description": "질환 ID (1-30)" },
+    "score": { "type": "integer", "description": "가중치 합산 점수" },
+    "triage_level": {
+      "type": "string",
+      "enum": ["ER_NOW", "SAME_DAY", "URGENT", "ROUTINE", "SELF_CARE"]
+    },
+    "contributions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding": { "type": "string" },
+          "finding_ko": { "type": "string" },
+          "weight": { "type": "integer" },
+          "status": { "type": "string", "enum": ["present", "absent", "unknown"] },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ref": { "type": "integer" },
+                "source": { "type": "string" },
+                "title": { "type": "string" },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
+          }
+        }
+      },
+      "description": "매칭된 EvidenceItem별 기여"
+    },
+    "missing_but_typical": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding": { "type": "string" },
+          "finding_ko": { "type": "string" },
+          "weight": { "type": "integer" },
+          "status": { "type": "string", "const": "not_mentioned" },
+          "references": { "type": "array" }
+        }
+      },
+      "description": "미보고 전형 증상 (설명용, 점수 미포함)"
+    },
+    "disease_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ref": { "type": "integer" },
+          "source": { "type": "string" },
+          "title": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "provenance_chain": { "type": "string", "const": "Observation → EvidenceItem → Reference → URL" },
+    "safety_gate": {
+      "type": "object",
+      "description": "SafetyGate 트리거 시 해당 질환 관련 정보",
+      "properties": {
+        "triggered": { "type": "boolean" },
+        "questions": { "type": "array" }
+      }
+    }
+  },
+  "required": ["disease", "disease_en", "disease_id", "score", "triage_level", "contributions"]
+}

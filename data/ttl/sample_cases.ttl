@@ -1,0 +1,110 @@
+@prefix :   <http://example.org/oph#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Sample cases (10) — IMPLEMENTATION_PLAN 1-6, Gold Standard 검증용
+# 각 케이스: PatientCase + Observation (observedEntity → Finding/RiskFactor class, status)
+#################################################################
+
+# RiskFactor는 profiles.ttl에 정의됨 (:ContactLensRisk, :DiabetesRisk 등)
+
+#################################################################
+# S1: 무지개 링 + 눈 터질 듯 + 토할 것 같아요 + 시야 뿌옇게 → AACG 1위, ER_NOW
+#################################################################
+:Case_S1 a :PatientCase ;
+    :hasObservation :Obs_S1_1, :Obs_S1_2, :Obs_S1_3, :Obs_S1_4 .
+
+:Obs_S1_1 a :Observation ; :observedEntity :Halo ; :status :present ; :confidence 1.0e0 ; :sourceText "무지개 링" .
+:Obs_S1_2 a :Observation ; :observedEntity :PainSevere ; :status :present ; :confidence 1.0e0 ; :sourceText "눈이 터질 듯 아프고" .
+:Obs_S1_3 a :Observation ; :observedEntity :NauseaVom ; :status :present ; :confidence 1.0e0 ; :sourceText "토할 것 같아요" .
+:Obs_S1_4 a :Observation ; :observedEntity :Blur ; :status :present ; :confidence 1.0e0 ; :sourceText "시야가 뿌옇게" .
+
+#################################################################
+# S2: 번쩍임 + 날파리 갑자기 늘었고 + 커튼처럼 가려져요 → RD 1위, ER_NOW
+#################################################################
+:Case_S2 a :PatientCase ;
+    :hasObservation :Obs_S2_1, :Obs_S2_2, :Obs_S2_3 .
+
+:Obs_S2_1 a :Observation ; :observedEntity :Flashes ; :status :present ; :confidence 1.0e0 ; :sourceText "번쩍임" .
+:Obs_S2_2 a :Observation ; :observedEntity :Floaters ; :status :present ; :confidence 1.0e0 ; :sourceText "날파리가 갑자기 늘었고" .
+:Obs_S2_3 a :Observation ; :observedEntity :Curtain ; :status :present ; :confidence 1.0e0 ; :sourceText "커튼처럼 가려져요" .
+
+#################################################################
+# S3: 렌즈 끼고 잤는데 통증+눈부심+시력저하 → 각막궤양 1위, SAME_DAY
+#################################################################
+:Case_S3 a :PatientCase ;
+    :hasObservation :Obs_S3_1, :Obs_S3_2, :Obs_S3_3, :Obs_S3_4 .
+
+:Obs_S3_1 a :Observation ; :observedEntity :ContactLensRisk ; :status :present ; :confidence 1.0e0 ; :sourceText "렌즈 끼고 잤는데" .
+:Obs_S3_2 a :Observation ; :observedEntity :PainSevere ; :status :present ; :confidence 1.0e0 ; :sourceText "통증" .
+:Obs_S3_3 a :Observation ; :observedEntity :Photophobia ; :status :present ; :confidence 1.0e0 ; :sourceText "눈부심" .
+:Obs_S3_4 a :Observation ; :observedEntity :Blur ; :status :present ; :confidence 1.0e0 ; :sourceText "시력저하" .
+
+#################################################################
+# S4: 직선 휘어 + 가운데 비어 + 흐려 → AMD, URGENT
+#################################################################
+:Case_S4 a :PatientCase ;
+    :hasObservation :Obs_S4_1, :Obs_S4_2, :Obs_S4_3 .
+
+:Obs_S4_1 a :Observation ; :observedEntity :Distortion ; :status :present ; :confidence 1.0e0 .
+:Obs_S4_2 a :Observation ; :observedEntity :CentralScotoma ; :status :present ; :confidence 1.0e0 .
+:Obs_S4_3 a :Observation ; :observedEntity :Blur ; :status :present ; :confidence 1.0e0 .
+
+#################################################################
+# S5: 비문 급증 + 번쩍임 → PVD, URGENT
+#################################################################
+:Case_S5 a :PatientCase ;
+    :hasObservation :Obs_S5_1, :Obs_S5_2 .
+
+:Obs_S5_1 a :Observation ; :observedEntity :Floaters ; :status :present ; :confidence 1.0e0 ; :sourceText "비문이 갑자기 늘었어요" .
+:Obs_S5_2 a :Observation ; :observedEntity :Flashes ; :status :present ; :confidence 1.0e0 .
+
+#################################################################
+# S6: 건조/화끈 + 이물감 + 흐림 → 건성안, ROUTINE
+#################################################################
+:Case_S6 a :PatientCase ;
+    :hasObservation :Obs_S6_1, :Obs_S6_2, :Obs_S6_3 .
+
+:Obs_S6_1 a :Observation ; :observedEntity :DryBurn ; :status :present ; :confidence 1.0e0 .
+:Obs_S6_2 a :Observation ; :observedEntity :ForeignBodySensation ; :status :present ; :confidence 1.0e0 .
+:Obs_S6_3 a :Observation ; :observedEntity :Blur ; :status :present ; :confidence 1.0e0 .
+
+#################################################################
+# S7: 광과민 + 심한 통증 + 흐림 + 충혈 → 포도막염, SAME_DAY
+#################################################################
+:Case_S7 a :PatientCase ;
+    :hasObservation :Obs_S7_1, :Obs_S7_2, :Obs_S7_3, :Obs_S7_4 .
+
+:Obs_S7_1 a :Observation ; :observedEntity :Photophobia ; :status :present ; :confidence 1.0e0 .
+:Obs_S7_2 a :Observation ; :observedEntity :PainSevere ; :status :present ; :confidence 1.0e0 .
+:Obs_S7_3 a :Observation ; :observedEntity :Blur ; :status :present ; :confidence 1.0e0 .
+:Obs_S7_4 a :Observation ; :observedEntity :Redness ; :status :present ; :confidence 1.0e0 .
+
+#################################################################
+# S8: 눈 움직일 때 통증 + 흐림 + 색감 저하 → 시신경염(ON), SAME_DAY
+#################################################################
+:Case_S8 a :PatientCase ;
+    :hasObservation :Obs_S8_1, :Obs_S8_2, :Obs_S8_3 .
+
+:Obs_S8_1 a :Observation ; :observedEntity :PainOnEyeMovement ; :status :present ; :confidence 1.0e0 .
+:Obs_S8_2 a :Observation ; :observedEntity :Blur ; :status :present ; :confidence 1.0e0 .
+:Obs_S8_3 a :Observation ; :observedEntity :ColorDesaturation ; :status :present ; :confidence 1.0e0 .
+
+#################################################################
+# S9: 안구 돌출 + 복시 → TED, URGENT
+#################################################################
+:Case_S9 a :PatientCase ;
+    :hasObservation :Obs_S9_1, :Obs_S9_2 .
+
+:Obs_S9_1 a :Observation ; :observedEntity :Proptosis ; :status :present ; :confidence 1.0e0 .
+:Obs_S9_2 a :Observation ; :observedEntity :Diplopia ; :status :present ; :confidence 1.0e0 .
+
+#################################################################
+# S10: 가려움 + 눈물 + 충혈 → 알레르기 결막염, ROUTINE
+#################################################################
+:Case_S10 a :PatientCase ;
+    :hasObservation :Obs_S10_1, :Obs_S10_2, :Obs_S10_3 .
+
+:Obs_S10_1 a :Observation ; :observedEntity :Itch ; :status :present ; :confidence 1.0e0 .
+:Obs_S10_2 a :Observation ; :observedEntity :Tearing ; :status :present ; :confidence 1.0e0 .
+:Obs_S10_3 a :Observation ; :observedEntity :Redness ; :status :present ; :confidence 1.0e0 .

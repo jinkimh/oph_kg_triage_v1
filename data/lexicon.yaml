@@ -1,0 +1,423 @@
+# 토큰 사전 — 증상/위험인자 (32개) — DESIGN.md §3.1.2, BACKGROUND.md
+# category = Finding 계층 또는 RiskFactor. cluster = 서브클러스터 ID (clusters.yaml member_tokens 기준).
+# patterns: 정규식 (re.IGNORECASE). synonyms: 부분 문자열 일치.
+# 클러스터 매핑 근거: clusters.yaml의 각 sub_cluster.member_tokens 기준 역매핑.
+
+tokens:
+  # ====== Pain ======
+  PainSevere:
+    label_ko: "심한 안통"
+    label_en: "Severe eye pain"
+    category: Pain
+    parent: Pain
+    cluster: [B1, B3, D2]
+    synonyms: ["눈이 터질 듯", "극심한 통증", "눈알이 빠질 것 같", "눈을 뜨기 어려", "심한 통증", "심하게 아"]
+    patterns:
+      - "(매우|극심|심하|몹시|너무|엄청).*?(아프|아파|통증)"
+      - "눈.{0,5}(터질|빠질|찢어질)"
+      - "눈.{0,3}(못\\s*뜨|뜨기\\s*힘)"
+      - "참을\\s*수\\s*없.{0,4}(아|통)"
+      - "견딜\\s*수\\s*없.{0,4}(아|통)"
+    negation_hint: "통증 없이 → PainSevere absent"
+
+  PainMild:
+    label_ko: "경미한 안통"
+    label_en: "Mild eye pain"
+    category: Pain
+    parent: Pain
+    cluster: []
+    synonyms: ["조금 아", "약간 따가", "아파요", "아프다", "아픔", "눈이 아파", "눈 아파", "눈 아프"]
+    patterns:
+      - "(조금|약간|살짝).*?(아프|아파|따가)"
+      - "눈이?\\s*아[파프]"
+      - "아파요"
+
+  PainOnEyeMovement:
+    label_ko: "눈 움직일 때 통증"
+    label_en: "Pain on eye movement"
+    category: Pain
+    parent: Pain
+    cluster: []
+    synonyms: ["눈 돌리면 아", "눈 움직일 때 아", "안구 움직임 통증", "움직이면 아"]
+    patterns:
+      - "눈.{0,5}(돌리|움직|굴리).{0,5}(아프|아파|통증)"
+      - "(돌리|움직|굴리).{0,6}(아프|아파|통증)"
+
+  # ====== VisualSymptom ======
+  Blur:
+    label_ko: "시야 흐림"
+    label_en: "Blurred vision"
+    category: VisualSymptom
+    parent: VisualSymptom
+    cluster: [A1, D2]
+    synonyms: ["흐려요", "뿌옇게", "시력 저하", "안 보여", "흐림", "뿌연", "침침", "흐릿", "잘 안 보", "시력저하"]
+    patterns:
+      - "(시야|시력|눈).{0,6}(흐리|흐려|뿌옇|뿌연|저하|침침)"
+      - "안\\s*보여"
+      - "잘\\s*안\\s*보"
+      - "뿌옇"
+      - "흐릿"
+
+  CentralScotoma:
+    label_ko: "중심 암점"
+    label_en: "Central scotoma"
+    category: VisualSymptom
+    parent: VisualSymptom
+    cluster: [A3]
+    synonyms: ["가운데 검은 점", "중앙이 비어", "글자 중앙이 사라져", "중심이 빈칸", "가운데 안 보", "가운데가 비", "가운데 점이 생겨", "중앙에 점이 생겨", "중심에 점이 보여"]
+    patterns:
+      - "(가운데|중앙|중심).{0,6}(검[은정]|비[어는]|빈칸|사라져|안\\s*보|뚫[려린])"
+      - "(가운데|중앙|중심).{0,6}(점|암점).{0,5}(생기|보이|있)"
+
+  PeripheralLoss:
+    label_ko: "주변 시야 감소"
+    label_en: "Peripheral vision loss"
+    category: VisualSymptom
+    parent: VisualSymptom
+    cluster: [A5]
+    synonyms: ["옆이 안 보여", "터널시야", "주변이 좁아져", "부딪힘이 늘었어", "시야가 좁"]
+    patterns:
+      - "(주변|옆|터널).{0,6}(시야|안\\s*보|좁)"
+      - "(시야).{0,4}(좁|줄)"
+      - "부딪히|계단.{0,5}실수"
+
+  Distortion:
+    label_ko: "왜곡시"
+    label_en: "Distortion"
+    category: VisualSymptom
+    parent: VisualSymptom
+    cluster: [A4]
+    synonyms: ["직선이 휘어", "물결처럼", "휘어 보여", "일그러져", "찌그러져", "왜곡"]
+    patterns:
+      - "(직선|선).{0,4}(휘|굽|물결|울퉁)"
+      - "왜곡"
+      - "(찌그러|일그러|뒤틀)"
+
+  ColorDesaturation:
+    label_ko: "색감 저하"
+    label_en: "Color desaturation"
+    category: VisualSymptom
+    parent: VisualSymptom
+    cluster: []
+    synonyms: ["색이 바래", "색감이 떨어져", "색이 다르", "색각이상", "빨간 색이 안"]
+    patterns:
+      - "색(감|깔)?.{0,4}(저하|바래|떨어|다르|이상)"
+      - "빨간.{0,4}(안\\s*보|흐[리릿])"
+
+  SuddenVisionLoss:
+    label_ko: "갑작 시력 소실"
+    label_en: "Sudden vision loss"
+    category: VisualSymptom
+    parent: VisualSymptom
+    cluster: [A1]
+    synonyms: ["갑자기 안 보여", "갑자기 안보여", "몇 분 만에 시력 떨어짐", "급격히 시력 저하", "눈앞이 캄캄", "눈앞이 깜깜"]
+    patterns:
+      - "(갑자기|급격히|몇\\s*분).{0,6}(시력|안\\s*보[여이]|실명|캄캄|깜깜)"
+      - "시력.{0,4}(갑자기|급격|순간).{0,4}(떨어|소실|상실)"
+      - "(눈앞|시야).{0,4}(검|캄캄|깜깜|까[맣만])"
+
+  # ====== RetinalSymptom ======
+  Floaters:
+    label_ko: "비문증"
+    label_en: "Floaters"
+    category: RetinalSymptom
+    parent: RetinalSymptom
+    cluster: [C1, C2]
+    synonyms: ["날파리", "뭔가 떠다녀", "검은 점 떠다님", "비문이 늘었어", "비문증", "떠다니는"]
+    patterns:
+      - "(날파리|비문)"
+      - "(검[은정]|까[만맣]).{0,4}(점|실|줄).{0,6}(보[여이]|떠다[니녀])"
+      - "먼지.{0,4}(떠다[니녀]|보[여이])"
+
+  Flashes:
+    label_ko: "광시증"
+    label_en: "Flashes"
+    category: RetinalSymptom
+    parent: RetinalSymptom
+    cluster: [C2]
+    synonyms: ["번쩍임", "번쩍거려", "번쩍", "광시증", "번개같은 빛"]
+    patterns:
+      - "(번쩍|광시증)"
+      - "(빛|불빛).{0,4}(번쩍|깜빡|반짝)"
+
+  Curtain:
+    label_ko: "커튼/시야 가림"
+    label_en: "Curtain / visual field defect"
+    category: RetinalSymptom
+    parent: RetinalSymptom
+    cluster: [A2, C1]
+    synonyms: ["커튼 내려오는 느낌", "시야가 가려져", "그늘지듯 가려짐", "커튼처럼", "장막", "가려져"]
+    patterns:
+      - "커튼"
+      - "(시야|눈앞|눈).{0,4}(가[려림리]|막[혀힌히]|덮)"
+      - "그늘.{0,4}(내려|드리|가[려림])"
+
+  # ====== OcularSurfaceSymptom ======
+  ForeignBodySensation:
+    label_ko: "이물감"
+    label_en: "Foreign body sensation"
+    category: OcularSurfaceSymptom
+    parent: OcularSurfaceSymptom
+    cluster: []
+    synonyms: ["이물감", "뭔가 낀 느낌", "모래 낀 것 같아", "까끌까끌", "이물질"]
+    patterns:
+      - "이물(감|질)"
+      - "(뭔가|뭐가).{0,6}(낀|들어|걸[려린리])"
+      - "모래.{0,4}(같|들어|낀)"
+      - "까끌"
+
+  Tearing:
+    label_ko: "눈물"
+    label_en: "Tearing"
+    category: OcularSurfaceSymptom
+    parent: OcularSurfaceSymptom
+    cluster: []
+    synonyms: ["눈물이 나와", "눈물 흘러", "눈물 나", "눈물이 많"]
+    patterns:
+      - "눈물.{0,4}(나|많|줄줄|계속|흘[러른]|안\\s*멈)"
+
+  Discharge:
+    label_ko: "분비물/고름"
+    label_en: "Discharge"
+    category: OcularSurfaceSymptom
+    parent: OcularSurfaceSymptom
+    cluster: [D2]
+    synonyms: ["고름", "눈곱", "분비물", "끈적해", "화농"]
+    patterns:
+      - "(분비물|고[름릅]|눈곱)"
+      - "(노[란랗]).{0,4}(분비|고름|눈곱)"
+      - "(끈적|찐득).{0,4}(분비|고름|눈곱)"
+
+  Itch:
+    label_ko: "가려움"
+    label_en: "Itch"
+    category: OcularSurfaceSymptom
+    parent: OcularSurfaceSymptom
+    cluster: []
+    synonyms: ["가려워", "간지러워", "긁고 싶어", "가려움", "가렵"]
+    patterns:
+      - "(눈|안구).{0,4}가[려렵]"
+      - "가[려렵]"
+      - "간지[러럽]"
+
+  DryBurn:
+    label_ko: "건조/화끈감"
+    label_en: "Dry / burning"
+    category: OcularSurfaceSymptom
+    parent: OcularSurfaceSymptom
+    cluster: []
+    synonyms: ["눈이 말라", "화끈거려", "건조해", "뻑뻑", "따가워", "열감"]
+    patterns:
+      - "(눈|안구).{0,4}(건조|뻑뻑|마[른름]|화끈|따[갑까끔끈])"
+      - "(건조|뻑뻑|화끈|따가[운움워])"
+
+  # ====== OpticalSymptom ======
+  Halo:
+    label_ko: "빛 번짐(무지개)"
+    label_en: "Halo"
+    category: OpticalSymptom
+    parent: OpticalSymptom
+    cluster: [B3]
+    synonyms: ["무지개", "무지개 링", "무지개링", "헤일로", "달무리", "빛 번짐"]
+    patterns:
+      - "무지개\\s*(링|고리|테두리)?"
+      - "빛.{0,4}(번짐|둘레).{0,4}(동그|원|고리|링)"
+      - "[Hh]alo"
+      - "달무리"
+
+  Glare:
+    label_ko: "눈부심"
+    label_en: "Glare"
+    category: OpticalSymptom
+    parent: OpticalSymptom
+    cluster: []
+    synonyms: ["눈부셔", "눈이 부시", "부시고", "눈부심"]
+    patterns:
+      - "눈부[심셔시]"
+      - "눈이\\s*부[시셔]"
+      - "(빛|햇빛).{0,4}눈부"
+
+  Ghosting:
+    label_ko: "고스팅/겹침"
+    label_en: "Ghosting"
+    category: OpticalSymptom
+    parent: OpticalSymptom
+    cluster: []
+    synonyms: ["겹쳐 보여", "이중으로 보여", "고스팅", "글자가 겹", "번져 보"]
+    patterns:
+      - "(고스팅|ghosting)"
+      - "(한\\s*눈|단안).{0,4}(겹[쳐침]|이중)"
+      - "(글자|물체).{0,4}(겹[쳐침]|번[져진])"
+
+  NightWorse:
+    label_ko: "야간 시력 악화"
+    label_en: "Night vision worse"
+    category: OpticalSymptom
+    parent: OpticalSymptom
+    cluster: []
+    synonyms: ["밤에 더 나빠", "어두우면 안 보여", "야간 시력 저하", "밤에 안 보"]
+    patterns:
+      - "(야간|밤|어두[운움울]).{0,6}(안\\s*보|시력|나빠|악화|잘\\s*안)"
+
+  # ====== LidSymptom ======
+  LidPainNodule:
+    label_ko: "눈꺼풀 통증/결절"
+    label_en: "Lid pain / nodule"
+    category: LidSymptom
+    parent: LidSymptom
+    cluster: []
+    synonyms: ["눈꺼풀 아파", "다래끼", "속눈썹 뿌리 아", "맥립종", "눈두덩이 부"]
+    patterns:
+      - "다래끼|맥립종"
+      - "(눈꺼풀|눈두덩).{0,6}(아[파프]|통증|부[어은]|붓)"
+      - "(눈꺼풀|눈두덩).{0,4}(덩어리|혹|뾰루지).{0,4}(아[파프]|통|누르면)"
+
+  LidNodule:
+    label_ko: "눈꺼풀 결절(무통)"
+    label_en: "Lid nodule (painless)"
+    category: LidSymptom
+    parent: LidSymptom
+    cluster: []
+    synonyms: ["콩다래끼", "눈꺼풀에 혹", "무통 결절", "산립종"]
+    patterns:
+      - "콩다래끼|산립종|chalazion"
+      - "(눈꺼풀|눈두덩).{0,4}(덩어리|혹|결절|볼록).{0,4}(안\\s*아|무통|통증.{0,3}없)?"
+
+  LidCrust:
+    label_ko: "눈꺼풀 딱지/비늘"
+    label_en: "Lid crust"
+    category: LidSymptom
+    parent: LidSymptom
+    cluster: []
+    synonyms: ["눈꺼풀에 딱지", "비늘", "속눈썹 딱지"]
+    patterns:
+      - "(눈꺼풀|속눈썹).{0,4}(딱지|비늘|각질|부스러기)"
+
+  # ====== OcularMotility ======
+  Diplopia:
+    label_ko: "복시"
+    label_en: "Diplopia"
+    category: OcularMotility
+    parent: OcularMotility
+    cluster: [E1]
+    synonyms: ["겹쳐 보여", "두 개로 보여", "복시", "이중으로 보"]
+    patterns:
+      - "복시"
+      - "(두|2)\\s*(개|가지).{0,4}(보[여이]|겹)"
+      - "(겹쳐|이중으로).{0,4}보[여이]"
+
+  Proptosis:
+    label_ko: "안구 돌출"
+    label_en: "Proptosis"
+    category: OcularMotility
+    parent: OcularMotility
+    cluster: [E2]
+    synonyms: ["눈이 튀어나와", "눈이 불룩", "안구돌출", "눈알이 나"]
+    patterns:
+      - "(안구|눈|눈알).{0,4}(돌출|튀어나|불거|나[와옴])"
+      - "(튀어나|불룩|돌출).{0,4}(눈|안구)"
+
+  # ====== General (Finding) ======
+  Photophobia:
+    label_ko: "광과민"
+    label_en: "Photophobia"
+    category: Finding
+    parent: Finding
+    cluster: [B2, D2]
+    synonyms: ["빛 보면 아", "눈부셔서 눈 뜨기 힘들어", "빛에 예민해", "광과민", "빛이 아"]
+    patterns:
+      - "광과민"
+      - "(빛|햇빛|조명).{0,4}(아[파프]|예민|과민|못\\s*견)"
+      - "빛.{0,6}(눈.{0,3}아|못\\s*뜨|뜨기\\s*힘)"
+
+  Redness:
+    label_ko: "충혈"
+    label_en: "Redness"
+    category: Finding
+    parent: Finding
+    cluster: []
+    synonyms: ["눈이 빨개", "충혈", "붉어", "빨갛게", "벌겋"]
+    patterns:
+      - "충혈"
+      - "(눈|안구).{0,4}(빨[개갛간]|붉|벌[겋겋])"
+
+  NauseaVom:
+    label_ko: "오심/구토"
+    label_en: "Nausea / vomiting"
+    category: Finding
+    parent: Finding
+    cluster: [B3]
+    synonyms: ["속이 메스꺼워", "토할 것 같아", "구역질", "오심", "구토", "메스꺼"]
+    patterns:
+      - "(메스꺼|메슥|토할|구역|오심|구토)"
+      - "속.{0,2}(메스|울렁|안\\s*좋)"
+
+  Epiphora:
+    label_ko: "눈물 고임"
+    label_en: "Epiphora"
+    category: Finding
+    parent: Finding
+    cluster: []
+    synonyms: ["눈물이 고여", "눈물이 넘쳐", "눈물 고임"]
+    patterns:
+      - "눈물.{0,4}(고[이임]|넘[쳐침]|차[올])"
+      - "눈물.{0,4}(안\\s*빠[져지]|배출.{0,3}안|막[혀힌])"
+
+  # ====== RiskFactor ======
+  ContactLensRisk:
+    label_ko: "콘택트렌즈 위험(수면 착용 등)"
+    label_en: "Contact lens risk"
+    category: RiskFactor
+    parent: RiskFactor
+    cluster: [D1]
+    synonyms: ["렌즈 끼고 잤어", "렌즈 낀 채로", "콘택트 오래 끼고", "렌즈 끼", "콘택트렌즈", "렌즈 착용"]
+    patterns:
+      - "(렌즈|콘택트).{0,6}(끼고\\s*잤|낀\\s*채|오래\\s*끼|착용|끼|사용)"
+      - "렌즈.{0,4}(장기|밤새|수면)"
+
+  DiabetesRisk:
+    label_ko: "당뇨병 위험"
+    label_en: "Diabetes risk"
+    category: RiskFactor
+    parent: RiskFactor
+    cluster: []
+    synonyms: ["당뇨", "당뇨병", "혈당", "인슐린", "당뇨 있어", "당뇨 진단"]
+    patterns:
+      - "당뇨(병|\\s*있|\\s*진단|\\s*약|\\s*환자)?"
+      - "혈당.{0,4}(높|조절|약)"
+      - "인슐린.{0,4}(맞|주사|투여)"
+
+  AutoimmuneRisk:
+    label_ko: "자가면역질환 위험"
+    label_en: "Autoimmune disease risk"
+    category: RiskFactor
+    parent: RiskFactor
+    cluster: []
+    synonyms: ["자가면역", "류마티스", "루푸스", "강직성 척추염", "쇼그렌", "베체트"]
+    patterns:
+      - "자가\\s*면역"
+      - "(류마티스|루푸스|강직.{0,2}척추염|쇼그렌|베체트)"
+      - "(관절염|결합\\s*조직).{0,6}(있|진단|약)"
+
+  ThyroidRisk:
+    label_ko: "갑상선질환 위험"
+    label_en: "Thyroid disease risk"
+    category: RiskFactor
+    parent: RiskFactor
+    cluster: []
+    synonyms: ["갑상선", "갑상선 항진", "갑상선 기능", "그레이브스"]
+    patterns:
+      - "갑상선.{0,6}(있|진단|약|항진|기능|질환)?"
+      - "그레이브스"
+
+  TraumaRisk:
+    label_ko: "외상력"
+    label_en: "History of trauma"
+    category: RiskFactor
+    parent: RiskFactor
+    cluster: []
+    synonyms: ["다쳤어", "맞았어", "찔렸어", "긁혔어", "이물질 들어갔어", "부딪혔어"]
+    patterns:
+      - "눈.{0,6}(다치|맞|찔|긁|부딪|충격|외상)"
+      - "(이물|먼지|쇳가루|나뭇가지).{0,6}(들어|튀|날아)"
+      - "눈.{0,4}(찔렸|긁혔|맞았|부딪혔)"

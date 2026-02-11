@@ -1,0 +1,3 @@
+symptom_id,symptom_name_ko,symptom_name_en,symptom_category,definition,onset_pattern,severity_scale,laterality_applicable,trigger_or_modifier,synonym_ko,synonym_en,mapping_token_id,linked_disease_count,linked_disease_ids,linked_ref_ids,data_source,status,owner,last_review_date,note
+S001,심한 안통,Severe eye pain,Pain,일상 활동을 방해하는 강한 눈 통증,acute,mild-moderate-severe,both,dark_room_worse|pain_on_eye_movement,극심한 안구통|눈이아픔,severe ocular pain,PainSevere,2,D012|D011,R001|R015,AAO_2024,reviewed,oph-kg-team,2026-02-11,AACG와 공막염 감별 핵심
+S002,빛 번짐,Halo,OpticalSymptom,광원 주위 무지개 고리가 보이는 증상,acute,mild-moderate-severe,both,night_worse|glare_worse,무지개빛 번짐|헤일로,halo around lights,Halo,2,D012|D014,R001|R023,AAO_2024,reviewed,oph-kg-team,2026-02-11,안압 상승 또는 수정체 혼탁과 연관

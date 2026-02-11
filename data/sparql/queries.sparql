@@ -1,0 +1,155 @@
+# 핵심 SPARQL 질의 템플릿 9개 — DESIGN §3.6, REQUIREMENTS_REFINED PART C
+# Named Graph: graph/tbox, graph/profiles, graph/references, graph/cases
+# 사용 시 VALUES ?case { :Case_S1 } 등으로 case_id 치환
+
+PREFIX : <http://example.org/oph#>
+
+# ========== Q-SCORE (FR-601): 점수 합산 — Case → Disease score ==========
+# 사용처: Ranker. NFR-205: case_id로 범위 제한.
+SELECT ?disease ?diseaseKo ?diseaseEn ?triageLevel (SUM(?appliedW) AS ?score)
+WHERE {
+  GRAPH <http://example.org/graph/cases> {
+    VALUES ?case { :Case_S1 }
+    ?case a :PatientCase ; :hasObservation ?obs .
+    ?obs :observedEntity ?entity ; :status ?status .
+    OPTIONAL { ?obs :onset ?onset . }
+    OPTIONAL { ?obs :laterality ?lat . }
+  }
+  GRAPH <http://example.org/graph/profiles> {
+    ?disease a :Disease ; :labelKo ?diseaseKo ; :labelEn ?diseaseEn ;
+             :triageLevel ?triageLevel ; :hasProfile ?profile .
+    ?profile :hasEvidence ?ei .
+    ?ei :evidenceOf ?entity ; :weight ?w ; :polarity ?pol .
+    OPTIONAL { ?ei :hasCondition ?cond . }
+  }
+  BIND(
+    IF(?pol = :required_absent,
+       IF(?status = :absent, ?w, 0),
+       IF(?pol = :negative,
+          IF(?status = :present, -?w, 0),
+          IF(?status = :present, ?w, 0)
+       )
+    ) AS ?appliedW
+  )
+}
+GROUP BY ?disease ?diseaseKo ?diseaseEn ?triageLevel
+ORDER BY DESC(?score)
+LIMIT 5
+
+# ========== Q-EVIDENCE (FR-602): 근거 + 참조문헌 + 환자 관찰 상태 ==========
+# Disease → EvidenceItem → Reference, Case → Observation(obsStatus) OPTIONAL 조인
+SELECT ?finding ?weight ?polarity ?obsStatus ?refNum ?refSource ?refTitle ?refURL
+WHERE {
+  GRAPH <http://example.org/graph/profiles> {
+    VALUES ?disease { :Disease_RD }
+    ?disease :hasProfile ?profile .
+    ?profile :hasEvidence ?ei .
+    ?ei :evidenceOf ?finding ; :weight ?weight ; :polarity ?polarity ; :hasReference ?ref .
+  }
+  GRAPH <http://example.org/graph/references> {
+    ?ref :refNumber ?refNum ; :refSource ?refSource ; :refTitle ?refTitle ; :refURL ?refURL .
+  }
+  OPTIONAL {
+    GRAPH <http://example.org/graph/cases> {
+      VALUES ?case { :Case_S1 }
+      ?case :hasObservation ?obs .
+      ?obs :observedEntity ?finding ; :status ?obsStatus .
+    }
+  }
+}
+ORDER BY DESC(?weight)
+
+# ========== Q-REVERSE-REF (FR-606): 참조문헌 역추적 — Reference → EvidenceItem/Question → Disease ==========
+SELECT ?ref ?refNum ?disease ?diseaseKo ?ei ?finding ?q ?qText
+WHERE {
+  GRAPH <http://example.org/graph/references> {
+    VALUES ?ref { :Ref_5 }
+    ?ref :refNumber ?refNum .
+  }
+  OPTIONAL {
+    GRAPH <http://example.org/graph/profiles> {
+      ?ei a :EvidenceItem ; :hasReference ?ref ; :evidenceOf ?finding .
+      ?disease a :Disease ; :labelKo ?diseaseKo ; :hasProfile ?profile .
+      ?profile :hasEvidence ?ei .
+    }
+  }
+  OPTIONAL {
+    GRAPH <http://example.org/graph/profiles> {
+      ?q a :SafetyGateQuestion ; :hasReference ?ref ; :questionText ?qText .
+      OPTIONAL { ?q :ifYesRiskDisease ?disease . }
+    }
+  }
+}
+
+# ========== Q-CLUSTER (FR-605): 클러스터별 질환/질문 ==========
+SELECT ?cluster ?clusterKo ?disease ?diseaseKo ?question ?qText
+WHERE {
+  GRAPH <http://example.org/graph/profiles> {
+    ?cluster a :SymptomCluster ; :labelKo ?clusterKo .
+    OPTIONAL { ?cluster :hasQuestion ?question . ?question :questionText ?qText . }
+    OPTIONAL { ?question :ifYesRiskDisease ?disease . ?disease :labelKo ?diseaseKo . }
+  }
+}
+ORDER BY ?cluster ?disease
+
+# ========== Q-SG-QUESTIONS: 클러스터의 SafetyGate 질문 목록 ==========
+SELECT ?cluster ?clusterKo ?question ?qText ?routingLevel
+WHERE {
+  GRAPH <http://example.org/graph/profiles> {
+    ?cluster a :SymptomCluster ; :labelKo ?clusterKo .
+    OPTIONAL { ?cluster :routingLevel ?routingLevel . }
+    ?cluster :hasQuestion ?question .
+    ?question :questionText ?qText .
+  }
+}
+ORDER BY ?cluster
+
+# ========== Q-OVERRIDE (FR-210): OverrideRule 조회 — rulePriority ASC ==========
+SELECT ?rule ?rulePriority ?condition ?disease ?diseaseKo
+WHERE {
+  GRAPH <http://example.org/graph/profiles> {
+    ?rule a :OverrideRule ; :rulePriority ?rulePriority ; :appliesWhen ?condition ; :appliesToDisease ?disease .
+    ?disease :labelKo ?diseaseKo .
+  }
+}
+ORDER BY ?rulePriority
+
+# ========== Q-ROUTING (FR-210): RoutingRule 조회 ==========
+SELECT ?rule ?rulePriority ?cluster ?routingLevel ?disease
+WHERE {
+  GRAPH <http://example.org/graph/profiles> {
+    ?rule a :RoutingRule ; :rulePriority ?rulePriority ; :appliesWhen ?condition .
+    ?cluster :routingLevel ?routingLevel .
+    OPTIONAL { ?rule :appliesToDisease ?disease . }
+  }
+}
+ORDER BY ?rulePriority
+
+# ========== Q-SUBGRAPH (UI-001): 노드 중심 서브그래프 (depth=2) ==========
+# 파라미터: center node (e.g. :Disease_RD)
+SELECT ?s ?p ?o ?sType ?oType
+WHERE {
+  {
+    VALUES ?center { :Disease_RD }
+    ?center ?p1 ?mid .
+    BIND(?center AS ?s) . BIND(?p1 AS ?p) . BIND(?mid AS ?o)
+  }
+  UNION
+  {
+    VALUES ?center { :Disease_RD }
+    ?center ?p1 ?mid . ?mid ?p2 ?leaf .
+    BIND(?mid AS ?s) . BIND(?p2 AS ?p) . BIND(?leaf AS ?o)
+  }
+  OPTIONAL { ?s a ?sType . }
+  OPTIONAL { ?o a ?oType . }
+}
+
+# ========== Q-PATH (UI-003): 두 노드 간 경로 (예: Case → Disease) ==========
+# 파라미터: ?start, ?end. 기본 1홉.
+SELECT ?start ?p ?end
+WHERE {
+  GRAPH <http://example.org/graph/profiles> {
+    VALUES (?start ?end) { (:Case_S1 :Disease_RD) }
+    ?start ?p ?end .
+  }
+}
